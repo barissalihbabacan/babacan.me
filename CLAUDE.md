@@ -30,7 +30,7 @@ npm run cv          # Markdown kaynaklarından (cv_{en,tr}_v2.md) A4 PDF CV üre
 ## Derleme ve Dizin Düzeni
 
 - **Next.js Statik Çıktı (`output: "export"`):** Tüm rotalar derleme zamanında (`generateStaticParams`) tam statik HTML dosyaları olarak üretilir.
-- **Statik Varlıklar:** CV PDF'leri, mimari diyagramlar (`diagrams/*.svg`), kapak görselleri (`covers/*.webp`), ekran görüntüleri (`screenshots/<slug>/*.webp`), OG görselleri (`og/*.jpg`), `robots.txt`, `llms.txt` ve `llms-full.txt` statik varlık dizininde yer alır.
+- **Statik Varlıklar:** CV PDF'leri, mimari diyagramlar (`diagrams/*.svg`), ekran görüntüleri (`screenshots/<slug>/*.webp`), varsayılan paylaşım görseli (`og-image.png`), `robots.txt`, `llms.txt` ve `llms-full.txt` statik varlık dizininde yer alır.
 - **Derleme Çıktısı:** Firebase Hosting tarafından sunulan statik çıktı dizini `.gitignore` içindedir; bu dizindeki dosyalar asla elle düzenlenmez.
 - **GitHub Verisi (`prebuild`):** `scripts/fetch-github-data.mjs` derleme öncesinde çalışarak statik `github-data.json` dosyasını üretir.
 - **LLM Bağlam Dosyaları:** `llms.txt` ve `llms-full.txt` dosyaları el ile güncellenir; site içeriği, proje listesi ve CV ile her zaman tutarlı tutulmalıdır.
@@ -78,7 +78,7 @@ Kullanıcıya görünen her metin hem `tr` hem `en` karşılığına sahip olmal
    - Yeni bir proje eklendiğinde `ProjectKey` tipi genişletilir ve statik rotalar otomatik üretilir.
    - `summary`: Kartlarda ve detay sayfasının başında gösterilen, teknik olmayan okur için tek cümlelik sade özet.
    - `shipped: true`: Gerçek kullanıcılara ulaşmış ürünleri işaretler; Hero bölümündeki "yayınlanan ürün" sayısı buradan hesaplanır ve `/{lang}/{projects|projeler}?filter=shipped` adresine bağlanır.
-   - `cover`: `webp` (`1200px`) ve `webp2x` (`2400px`) kapak görselleri (`ProjectCover.tsx` içinde `srcset` olarak kullanılır) ile `og` (`og/<slug>.jpg`, `1200×627`, `~45 KB` JPEG) paylaşım görselini tanımlar. Bağlantı önizleme istemcilerinin (WhatsApp vb.) boyut sınırına takılmamak için OG görselleri küçük tutulmalıdır.
+   - Projelerin kapak ve proje başına OG görseli yoktur; tüm sayfalar varsayılan `og-image.png` paylaşım görselini kullanır.
    - `screenshots`: Yalnızca `.webp` formatındaki uygulama ekran görüntüleri. `ProjectScreenshots.tsx` içinde `IntersectionObserver`, `loading="lazy"`, `decoding="async"` ve sabit `aspect-ratio` ile yüklenir.
 
 Site bir "beni işe alın" sayfası değil, sahibini ve geliştirdiği açık kaynak / stüdyo projelerini tanıtan kişisel bir portfolyodur (`DESIGN.md` → Brand & Style); CV indirme bağlantısı ikincil bir eylemdir.
@@ -99,8 +99,8 @@ Site bir "beni işe alın" sayfası değil, sahibini ve geliştirdiği açık ka
 - **Analitik:** Yalnızca **Google Tag Manager (`GTM-5XX6K3J5`)** kullanılır (GA4 `G-YJJS8RBN8E` verisini GTM iletir). Mükerrer sayımı önlemek için Firebase Analytics SDK eklenmemelidir. Firebase yalnızca Hosting için kullanılır. `firebase.json` içindeki CSP başlığı yeni dış kaynaklar eklendiğinde güncellenmeli ve `'unsafe-eval'` içermemelidir.
 - **Erişilebilirlik ve Hareket:**
   - Global `:focus-visible` odak çerçevesi korunmalıdır (`focus-visible:outline-none` veya aynı renkte görünmez odak halkaları eklenmemelidir).
-  - `prefers-reduced-motion` etkin olduğunda tüm sürekli animasyonlar ve yumuşak kaydırmalar durmalıdır; 5 saniyeden uzun süren hareketler durdurulabilir olmalıdır (Hero grafiğinde duraklatma düğmesi bulunur).
-  - Hero grafiği (`NetworkGraphic.tsx`) üçüncü parti 3B kütüphane (`three.js` vb.) kullanmadan Canvas 2D ile çizilen bir dodekahedrondur; yalnızca `≥1024px` ekranlarda yüklenir ve ekran dışındayken duraklatılır.
+  - `prefers-reduced-motion` etkin olduğunda tüm sürekli animasyonlar ve yumuşak kaydırmalar durmalıdır; 5 saniyeden uzun süren hareketler durdurulabilir olmalıdır (sitede böyle bir hareket yoktur; Hero'daki kaydırma göstergesi 5 saniyenin altında durur).
+  - Hero'da grafik yoktur; tam ekran sahneyi nokta matris ad, özet ve değerler taşır.
   - Tüm etkileşimli öğeler en az `36px` (`min-h-9`) dokunma yüksekliğine sahip olmalıdır.
 
 ### 7. Kod Yorumları ve Git Kuralları

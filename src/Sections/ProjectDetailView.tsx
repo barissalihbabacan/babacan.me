@@ -10,7 +10,6 @@ import ListItem from "@/Components/ListItem";
 import Text from "@/Components/Text";
 import TextLink from "@/Components/TextLink";
 import ArchitectureDiagram from "@/Components/ArchitectureDiagram";
-import ProjectCover from "@/Components/ProjectCover";
 import LatinText from "@/Components/LatinText";
 import Icon from "@/Components/Icon";
 import ProjectScreenshots from "./ProjectScreenshots";
@@ -33,7 +32,7 @@ export default function ProjectDetailView({ slug, currentLocale }: ProjectDetail
     return (
       <Box className="min-h-screen pt-24 px-margin-desktop text-center">
         <Heading level={1} variant={HeadingVariant.CardTitle}>
-          {isTr ? "Proje bulunamadı" : "Project Not Found"}
+          {isTr ? "Proje bulunamadı" : "Project not found"}
         </Heading>
         <Button
           href={projectsPath}
@@ -64,7 +63,7 @@ export default function ProjectDetailView({ slug, currentLocale }: ProjectDetail
   const diagram = project.mermaidDiagram;
   const highlights = project.highlights[currentLocale] ?? project.highlights.en;
 
-  const backButtonText = isTr ? "Projelere Dön" : "Back to Projects";
+  const backButtonText = isTr ? "Projelere dön" : "Back to projects";
 
   return (
     <Box className="pt-24 pb-20 max-w-container-max mx-auto px-margin-desktop min-h-screen">
@@ -73,10 +72,10 @@ export default function ProjectDetailView({ slug, currentLocale }: ProjectDetail
         <Box
           as="nav"
           aria-label={nav.breadcrumb[currentLocale]}
-          className="font-label-mono text-xs text-on-surface-variant/70 uppercase tracking-widest flex items-center gap-2 flex-wrap"
+          className="font-label-mono text-xs text-on-surface-variant/70 flex items-center gap-2 flex-wrap"
         >
           <TextLink href={`/${currentLocale}`} className="hover:text-primary transition-colors">
-            {isTr ? "Ana Sayfa" : "Home"}
+            {isTr ? "Ana sayfa" : "Home"}
           </TextLink>
           <Text as="span" aria-hidden="true">/</Text>
           <TextLink href={projectsPath} className="hover:text-primary transition-colors">
@@ -100,26 +99,26 @@ export default function ProjectDetailView({ slug, currentLocale }: ProjectDetail
       </Box>
 
       {/* Başlık Alanı */}
-      <Box as="header" className="border-b border-primary/30 pb-10 mb-12">
+      <Box as="header" className="border-b border-dotted border-on-surface/25 pb-10 mb-12">
         <Box className="flex flex-wrap gap-3 mb-4">
           <Text
             as="span"
             variant={TextVariant.Label}
-            className="text-label-xs text-primary border border-primary/30 px-2.5 py-1"
+            className="text-label-xs text-primary border border-on-surface/10 px-2.5 py-1"
           >
             <LatinText text={category} />
           </Text>
           <Text
             as="span"
             variant={TextVariant.Label}
-            className="text-label-xs text-on-surface-variant/70 border border-primary/20 px-2.5 py-1"
+            className="text-label-xs text-on-surface-variant/70 border border-on-surface/10 px-2.5 py-1"
           >
             {status}
           </Text>
           <Text
             as="span"
             variant={TextVariant.Label}
-            className="text-label-xs text-on-surface-variant/70 border border-primary/20 px-2.5 py-1"
+            className="text-label-xs text-on-surface-variant/70 border border-on-surface/10 px-2.5 py-1"
           >
             <LatinText text={year} />
           </Text>
@@ -155,21 +154,11 @@ export default function ProjectDetailView({ slug, currentLocale }: ProjectDetail
               size={ButtonSize.Medium}
               icon={<Icon name="north_east" className="w-3.5 h-3.5" />}
             >
-              <LatinText text={isTr ? "GitHub Deposu" : "GitHub Repository"} />
+              <LatinText text={isTr ? "GitHub deposu" : "GitHub repository"} />
             </Button>
           )}
         </Box>
       </Box>
-
-      {project.cover && (
-        <ProjectCover
-          cover={project.cover}
-          alt={isTr ? `${title} kapak görseli` : `${title} cover image`}
-          sizes="(min-width: 768px) 768px, 100vw"
-          priority
-          className="max-w-3xl mb-12 border border-primary/20"
-        />
-      )}
 
       {/* Ana İçerik ve Kenar Çubuğu */}
       <Box className="grid grid-cols-1 lg:grid-cols-[1fr_20rem] gap-12 items-start">
@@ -178,7 +167,7 @@ export default function ProjectDetailView({ slug, currentLocale }: ProjectDetail
           {summary && (
             <Box as="section" className="space-y-4">
               <Heading level={2} variant={HeadingVariant.CardTitle}>
-                {isTr ? "Genel Bakış" : "Overview"}
+                {isTr ? "Genel bakış" : "Overview"}
               </Heading>
               <Text className="font-body-md text-on-surface-variant leading-relaxed text-base">
                 {summary}
@@ -188,10 +177,10 @@ export default function ProjectDetailView({ slug, currentLocale }: ProjectDetail
 
           {/* Problem & Yaklaşım */}
           {(problem || solution) && (
-            <Box as="section" className="grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-primary/20 pt-8">
+            <Box as="section" className="grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-dotted border-on-surface/25 pt-8">
               {problem && (
                 <Box className="space-y-3">
-                  <Heading level={3} variant={HeadingVariant.Eyebrow} className="text-xs text-primary">
+                  <Heading level={3} variant={HeadingVariant.Eyebrow} className="text-xs text-on-surface-variant">
                     Problem
                   </Heading>
                   <Text variant={TextVariant.Body}>
@@ -201,7 +190,7 @@ export default function ProjectDetailView({ slug, currentLocale }: ProjectDetail
               )}
               {solution && (
                 <Box className="space-y-3">
-                  <Heading level={3} variant={HeadingVariant.Eyebrow} className="text-xs text-primary">
+                  <Heading level={3} variant={HeadingVariant.Eyebrow} className="text-xs text-on-surface-variant">
                     {isTr ? "Yaklaşım" : "Approach"}
                   </Heading>
                   <Text variant={TextVariant.Body}>
@@ -214,9 +203,9 @@ export default function ProjectDetailView({ slug, currentLocale }: ProjectDetail
 
           {/* Sistem Mimarisi ve Diyagram */}
           {(architecture || diagram) && (
-            <Box as="section" className="space-y-4 border-t border-primary/20 pt-8">
+            <Box as="section" className="space-y-4 border-t border-dotted border-on-surface/25 pt-8">
               <Heading level={2} variant={HeadingVariant.CardTitle}>
-                {isTr ? "Sistem Mimarisi" : "System Architecture"}
+                {isTr ? "Sistem mimarisi" : "System architecture"}
               </Heading>
               {architecture && (
                 <Text
@@ -243,11 +232,11 @@ export default function ProjectDetailView({ slug, currentLocale }: ProjectDetail
 
           {/* Mimari Ödünleşimler (Trade-offs) */}
           {tradeoffs && (
-            <Box as="section" className="space-y-4 border-t border-primary/20 pt-8">
+            <Box as="section" className="space-y-4 border-t border-dotted border-on-surface/25 pt-8">
               <Heading level={2} variant={HeadingVariant.CardTitle}>
-                {isTr ? "Mimari Ödünleşimler (Trade-offs)" : "Architectural Trade-offs"}
+                {isTr ? "Mimari ödünleşimler (trade-offs)" : "Architectural trade-offs"}
               </Heading>
-              <Box className="bg-surface-container/20 border border-primary/20 p-6 font-body-md text-on-surface-variant leading-relaxed text-sm">
+              <Box className="bg-surface-container/20 border border-on-surface/10 p-6 font-body-md text-on-surface-variant leading-relaxed text-sm">
                 {tradeoffs}
               </Box>
             </Box>
@@ -255,7 +244,7 @@ export default function ProjectDetailView({ slug, currentLocale }: ProjectDetail
 
           {/* Öne Çıkan Özellikler */}
           {highlights && highlights.length > 0 && (
-            <Box as="section" className="space-y-4 border-t border-primary/20 pt-8">
+            <Box as="section" className="space-y-4 border-t border-dotted border-on-surface/25 pt-8">
               <Heading level={2} variant={HeadingVariant.CardTitle}>{projects.highlights[currentLocale]}</Heading>
               <List className="space-y-3">
                 {highlights.map((highlight, idx) => (
@@ -263,7 +252,7 @@ export default function ProjectDetailView({ slug, currentLocale }: ProjectDetail
                     key={idx}
                     className="flex items-start gap-3 text-on-surface-variant font-body-md text-sm"
                   >
-                    <Text as="span" className="text-primary mt-1 text-xs">■</Text>
+                    <Text as="span" className="size-1.5 bg-primary shrink-0 mt-2" aria-hidden="true" />
                     <Text as="span">{highlight}</Text>
                   </ListItem>
                 ))}
@@ -277,7 +266,7 @@ export default function ProjectDetailView({ slug, currentLocale }: ProjectDetail
           )}
 
           {/* Geri Dönüş Butonu */}
-          <Box className="pt-8 border-t border-primary/20">
+          <Box className="pt-8 border-t border-dotted border-on-surface/25">
             <Button
               href={projectsPath}
               variant={ButtonVariant.Outline}
@@ -292,16 +281,16 @@ export default function ProjectDetailView({ slug, currentLocale }: ProjectDetail
 
         {/* Kenar Çubuğu (Rol ve Teknolojiler) */}
         <Box as="aside" className="space-y-8 order-first lg:order-none">
-          <Box className="border border-primary/20 p-6 bg-surface-container/10 space-y-6">
+          <Box className="border border-on-surface/10 p-6 bg-surface-container/10 space-y-6">
             <Box>
-              <Box className="font-label-mono text-label-xs text-on-surface-variant/70 uppercase tracking-widest mb-1">
+              <Box className="font-label-mono text-label-xs text-on-surface-variant/70 mb-1">
                 {isTr ? "Rol" : "Role"}
               </Box>
               <Box className="font-label-mono text-sm text-on-surface font-semibold">{role}</Box>
             </Box>
 
             <Box>
-              <Box className="font-label-mono text-label-xs text-on-surface-variant/70 uppercase tracking-widest mb-2">
+              <Box className="font-label-mono text-label-xs text-on-surface-variant/70 mb-2">
                 {projects.techStack[currentLocale]}
               </Box>
               <Box className="flex flex-wrap gap-2">

@@ -6,11 +6,12 @@
 export enum FontFamily {
   Sans = 'var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif',
   Mono = 'var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace',
+  /** Nokta matris: Hero adı, bölüm ve sayfa başlıkları */
+  Dot = 'var(--font-doto), "Doto", var(--font-jetbrains-mono), ui-monospace, monospace',
 }
 
 /** rem değerleri kök yazı boyutuyla birlikte ölçeklenir. */
 export enum FontSize {
-  LabelTiny = "10px",
   LabelExtraSmall = "0.6875rem",
   LabelSmall = "0.75rem",
   LabelMono = "0.875rem",
@@ -20,13 +21,9 @@ export enum FontSize {
   DisplayLargeMobile = "2.5rem",
   DisplayLarge = "4rem",
   HeroHeadlineFluid = "clamp(48px, 8.5vw, 128px)",
-  HeroNameFluid = "clamp(2.75rem, 6.5vw, 6.5rem)",
-  SectionTitleFluid = "clamp(28px, 4vw, 52px)",
+  HeroNameFluid = "clamp(2.75rem, 7vw, 7rem)",
+  SectionTitleFluid = "clamp(2.25rem, 6vw, 5.5rem)",
   BookTitleFluid = "clamp(28px, 3.5vw, 48px)",
-  BookCoverTitleFluid = "clamp(20px, 2.8vw, 28px)",
-  BookCoverCaption = "0.5625rem",
-  BookCoverMicro = "0.5rem",
-  GhostNumberViewport = "30vw",
   RootFluid = "clamp(1rem, 0.6rem + 0.5vw, 1.25rem)",
 }
 
@@ -56,6 +53,4 @@ export enum LetterSpacing {
   Normal = "0",
   MonoLabel = "0.02em",
   WideMono = "0.1em",
-  Spaced = "0.2em",
-  Widest = "0.25em",
 }

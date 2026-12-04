@@ -3,17 +3,15 @@
  */
 
 export enum ElevationLayer {
-  Base = "#111214",
-  Surface = "#181A1C",
-  Container = "#1B1D20",
-  Raised = "#26282D",
-  OverlayGlass = "rgba(24, 26, 28, 0.50)",
+  Base = "#000000",
+  Surface = "#0A0A0A",
+  Container = "#111111",
+  Raised = "#202020",
+  OverlayGlass = "rgba(10, 10, 10, 0.50)",
 }
 
 export enum BoxShadow {
   None = "none",
-  CardHoverGoldGlow = "0 0 24px rgba(197, 160, 89, 0.15)",
-  CardHoverElevation = "0 12px 35px -10px rgba(0, 0, 0, 0.40)",
 }
 
 export enum BackdropBlur {
@@ -22,7 +20,6 @@ export enum BackdropBlur {
 }
 
 export enum ZIndex {
-  GhostNumber = "0",
   Content = "10",
   StickyHeader = "40",
   ModalBackdrop = "50",

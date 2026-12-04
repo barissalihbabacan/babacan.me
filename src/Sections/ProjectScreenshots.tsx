@@ -35,11 +35,11 @@ export default function ProjectScreenshots({ screenshots, lang }: ProjectScreens
   const activeScreenshot = activeModalIdx !== null ? screenshots[activeModalIdx] : null;
 
   return (
-    <Box as="section" className="space-y-6 border-t border-primary/20 pt-10 my-10">
+    <Box as="section" className="space-y-6 border-t border-dotted border-on-surface/25 pt-10 my-10">
       <Box className="flex items-end justify-between gap-4">
         <Box>
           <Heading level={2} variant={HeadingVariant.CardTitle}>
-            {isTr ? "Uygulama Ekranları ve Arayüz" : "Interface & App Screenshots"}
+            {isTr ? "Uygulama ekranları ve arayüz" : "Interface & app screenshots"}
           </Heading>
           <Text className="font-body-md text-on-surface-variant text-sm mt-1">
             {isTr
@@ -54,14 +54,14 @@ export default function ProjectScreenshots({ screenshots, lang }: ProjectScreens
             <PlainButton
               onClick={() => handleScroll("left")}
               aria-label={isTr ? "Önceki ekran görüntüsü" : "Previous screenshot"}
-              className="p-2 border border-primary/20 text-on-surface-variant hover:text-primary hover:border-primary/50 transition-colors cursor-pointer"
+              className="p-2 border border-on-surface/10 text-on-surface-variant hover:text-primary hover:border-primary/50 transition-colors cursor-pointer"
             >
               <Icon name="chevron_left" className="w-4 h-4" />
             </PlainButton>
             <PlainButton
               onClick={() => handleScroll("right")}
               aria-label={isTr ? "Sonraki ekran görüntüsü" : "Next screenshot"}
-              className="p-2 border border-primary/20 text-on-surface-variant hover:text-primary hover:border-primary/50 transition-colors cursor-pointer"
+              className="p-2 border border-on-surface/10 text-on-surface-variant hover:text-primary hover:border-primary/50 transition-colors cursor-pointer"
             >
               <Icon name="chevron_right" className="w-4 h-4" />
             </PlainButton>
@@ -86,7 +86,7 @@ export default function ProjectScreenshots({ screenshots, lang }: ProjectScreens
               className="snap-start shrink-0 flex flex-col items-center group cursor-pointer"
               onClick={() => setActiveModalIdx(idx)}
             >
-              <Box className="p-2 rounded-2xl bg-surface-container/30 border border-primary/20 group-hover:border-primary/60 group-hover:shadow-[0_0_24px_var(--color-glow-primary)] transition-all overflow-hidden">
+              <Box className="p-2 rounded-2xl bg-surface-container/30 border border-on-surface/10 group-hover:border-primary/60 transition-colors overflow-hidden">
                 <Img
                   src={item.src}
                   alt={altText}
@@ -94,7 +94,7 @@ export default function ProjectScreenshots({ screenshots, lang }: ProjectScreens
                   height={520}
                   loading="lazy"
                   decoding="async"
-                  className="rounded-xl w-auto h-[360px] sm:h-[420px] object-cover object-top select-none transition-transform group-hover:scale-[1.02]"
+                  className="rounded-lg w-auto h-[360px] sm:h-[420px] object-cover object-top select-none"
                 />
               </Box>
               {caption && (
@@ -115,8 +115,9 @@ export default function ProjectScreenshots({ screenshots, lang }: ProjectScreens
         <Box
           role="dialog"
           aria-modal="true"
+          data-lenis-prevent=""
           aria-label={activeScreenshot.alt[lang] ?? activeScreenshot.alt.en}
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4 sm:p-8"
           onClick={() => setActiveModalIdx(null)}
         >
           <Box
@@ -126,7 +127,7 @@ export default function ProjectScreenshots({ screenshots, lang }: ProjectScreens
             <PlainButton
               onClick={() => setActiveModalIdx(null)}
               aria-label={isTr ? "Kapat" : "Close"}
-              className="absolute -top-10 right-0 text-on-surface-variant hover:text-primary font-label-mono text-xs uppercase tracking-widest flex items-center gap-1.5 p-1 cursor-pointer"
+              className="absolute -top-10 right-0 text-on-surface-variant hover:text-primary font-label-mono text-xs flex items-center gap-1.5 p-1 cursor-pointer"
             >
               <Text as="span">{isTr ? "Kapat" : "Close"}</Text>
               <Text as="span" className="text-base leading-none">✕</Text>
@@ -135,7 +136,7 @@ export default function ProjectScreenshots({ screenshots, lang }: ProjectScreens
             <Img
               src={activeScreenshot.fullSrc ?? activeScreenshot.src}
               alt={activeScreenshot.alt[lang] ?? activeScreenshot.alt.en}
-              className="max-h-[80vh] w-auto rounded-xl border border-primary/30 shadow-2xl object-contain"
+              className="max-h-[80vh] w-auto rounded-xl border border-on-surface/10 object-contain"
             />
 
             {activeScreenshot.caption && (

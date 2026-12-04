@@ -1,8 +1,8 @@
 import { Colors, TranslucentColors } from "./Colors";
 import { CornerRoundness } from "./CornerRoundness";
-import { BoxShadow } from "./Elevation";
 import { MotionDuration, MotionEasing, MotionTransform } from "./Motion";
 import { LayoutWidth, Spacing } from "./Spacing";
+import { Texture, TexturePitch } from "./Texture";
 import { FontFamily, FontSize, LetterSpacing, LineHeight } from "./Typography";
 
 /**
@@ -14,7 +14,7 @@ import { FontFamily, FontSize, LetterSpacing, LineHeight } from "./Typography";
 const DESIGN_TOKENS: Readonly<Record<string, string>> = {
   // ── Renkler ──
   "--color-primary-val": Colors.Primary,
-  // Tek renkli palet: ikincil ve üçüncül vurgular aynı altını kullanır
+  // Tek renkli palet: ikincil ve üçüncül vurgular aynı beyazı kullanır
   "--color-surface-val": Colors.Surface,
   "--color-surface-container-val": Colors.SurfaceContainer,
   "--color-surface-container-highest-val": Colors.SurfaceContainerHighest,
@@ -26,9 +26,7 @@ const DESIGN_TOKENS: Readonly<Record<string, string>> = {
   "--color-scrollbar-track-val": Colors.Background,
   "--color-scrollbar-thumb-val": Colors.Outline,
   "--color-card-hover-bg-val": TranslucentColors.CardHoverBackground,
-  "--color-glow-val": TranslucentColors.GoldGlow,
   "--color-selection-val": TranslucentColors.Selection,
-  "--bg-image-gradient-val": `radial-gradient(at 50% 0%, ${TranslucentColors.GoldWash} 0px, ${TranslucentColors.Transparent} 60%)`,
 
   // ── Köşe yuvarlaklığı ──
   "--radius-lg-val": CornerRoundness.Medium,
@@ -45,39 +43,38 @@ const DESIGN_TOKENS: Readonly<Record<string, string>> = {
   "--spacing-vh-4-val": Spacing.ViewportFour,
   "--spacing-vh-5-val": Spacing.ViewportFive,
   "--spacing-vh-6-val": Spacing.ViewportSix,
-  "--spacing-scroll-mouse-w-val": Spacing.ScrollMouseWidth,
-  "--spacing-scroll-mouse-h-val": Spacing.ScrollMouseHeight,
   "--container-prose-val": LayoutWidth.ProseMeasure,
+  "--nav-cv-link-val": Spacing.NavCvLink,
   "--scrollbar-width-val": Spacing.Unit,
   "--scrollbar-radius-val": Spacing.HalfUnit,
 
   // ── Tipografi ──
   "--font-sans-val": FontFamily.Sans,
   "--font-mono-val": FontFamily.Mono,
+  "--font-dot-val": FontFamily.Dot,
   "--text-display-lg-val": FontSize.DisplayLarge,
   "--text-label-mono-val": FontSize.LabelMono,
   "--text-body-lg-val": FontSize.BodyLarge,
   "--text-body-md-val": FontSize.BodyMedium,
   "--text-label-xs-val": FontSize.LabelExtraSmall,
   "--text-label-sm-val": FontSize.LabelSmall,
-  "--text-label-2xs-val": FontSize.LabelTiny,
   "--leading-compressed-val": LineHeight.Compressed,
   "--leading-display-val": LineHeight.Tight,
-  "--tracking-cover-val": LetterSpacing.Widest,
   "--text-root-val": FontSize.RootFluid,
   "--tracking-wide-mono-val": LetterSpacing.WideMono,
 
+  // ── Doku ──
+  "--dot-field-val": Texture.DotField,
+  "--dot-field-size-val": TexturePitch.DotField,
+
   // ── Hareket ve derinlik ──
-  "--motion-standard-val": MotionDuration.Standard,
-  "--motion-scroll-cycle-val": MotionDuration.ScrollIndicatorCycle,
+  "--motion-fast-val": MotionDuration.Fast,
+  "--dot-reveal-fallback-val": MotionDuration.DotRevealFallback,
   "--motion-instant-val": MotionDuration.Instant,
+  "--motion-scroll-cue-val": MotionDuration.ScrollCue,
   "--ease-out-expo-val": MotionEasing.OutExpo,
-  "--ease-in-out-cubic-val": MotionEasing.InOutCubic,
-  "--transform-card-lift-val": MotionTransform.CardHoverLift,
   "--transform-reveal-offset-val": MotionTransform.ScrollRevealOffset,
-  "--transform-scroll-drop-end-val": MotionTransform.ScrollDropEnd,
   "--transform-none-val": MotionTransform.None,
-  "--shadow-card-hover-val": BoxShadow.CardHoverElevation,
 };
 
 /** `:root { --x-val: ...; }` kuralı; kök şablonda bir kez basılır. */

@@ -25,6 +25,7 @@ export const i18nData = {
     footer: { en: "Footer", tr: "Alt bilgi" },
     skipToContent: { en: "Skip to main content", tr: "Ana içeriğe geç" },
     mainNav: { en: "Main navigation", tr: "Ana gezinme" },
+    home: { en: "Barış Salih Babacan – Home", tr: "Barış Salih Babacan – Ana sayfa" },
     switchLang: { en: "TR – Switch language to Turkish", tr: "EN – Dili İngilizceye çevir" },
     breadcrumb: { en: "Breadcrumb", tr: "Sayfa konumu" },
   },
@@ -53,116 +54,107 @@ export const i18nData = {
       tr: "Rust ile yerel-öncelikli altyapı yazan bir sistem yazılımı geliştiricisi. Üretim deneyimim gömülü sistemler, ağ protokolü tersine mühendisliği ve native mobil uygulamaları kapsıyor.",
     },
     viewWork: {
-      en: "Explore Work",
-      tr: "Çalışmaları İncele",
+      en: "Explore work",
+      tr: "Çalışmaları incele",
     },
     getInTouch: {
       en: "Contact",
       tr: "İletişim",
     },
-    stat1_lbl: { en: "SHIPPED PRODUCTS", tr: "YAYINLANAN ÜRÜN" },
+    stat1_lbl: { en: "Shipped products", tr: "Yayınlanan ürün" },
     stat2_val: { en: "10K+", tr: "10K+" },
-    stat2_lbl: { en: "+TV DOWNLOADS", tr: "+TV İNDİRME" },
+    stat2_lbl: { en: "+TV downloads", tr: "+TV indirme" },
     stat3_val: { en: "120–150", tr: "120–150" },
     stat3_lbl: {
-      en: "Q-PASS DAILY USERS\n3 SCHOOL YEARS",
-      tr: "Q-PASS GÜNLÜK\nKULLANICI · 3 YIL",
+      en: "Q-Pass daily users\n3 school years",
+      tr: "Q-Pass günlük\nkullanıcı · 3 yıl",
     },
     stat4_val: { en: "2", tr: "2" },
-    stat4_lbl: { en: "OPEN-SOURCE\nPROJECTS", tr: "AÇIK KAYNAK\nPROJE" },
-    downloadCV: { en: "Download CV", tr: "CV İndir" },
-    scroll: { en: "SCROLL", tr: "KAYDIR" },
-    pauseAnim: { en: "Pause animation", tr: "Animasyonu durdur" },
-    playAnim: { en: "Play animation", tr: "Animasyonu oynat" },
+    stat4_lbl: { en: "Open-source\nprojects", tr: "Açık kaynak\nproje" },
+    downloadCV: { en: "Download CV", tr: "CV indir" },
+    scroll: { en: "Scroll", tr: "Kaydır" },
   },
   experience: {
     sectionLabel: { en: "04 / About", tr: "04 / Hakkımda" },
     title: { en: "About", tr: "Hakkımda" },
-    intro: {
-      en: "I'm Barış, a software developer in Istanbul, and what I enjoy most is building things: apps, websites, tools, whatever the idea needs. Since October 2024 I've been CTO at Garage.ist, a small product studio, where I make iOS and Android apps with one other developer. On my own time I write local-first tools in Rust and Go and publish them as open source, and when something has no documentation, I take it apart until I understand it. I study computer programming at Istanbul University, and I've written a novel that is now under review.",
-      tr: "Ben Barış; İstanbul'da yaşayan bir yazılım geliştiricisiyim ve en çok bir şeyler yapmayı seviyorum: uygulama, web sitesi, araç; fikir ne gerektiriyorsa. Ekim 2024'ten beri küçük bir ürün stüdyosu olan Garage.ist'in CTO'suyum; burada bir geliştirici arkadaşımla iOS ve Android uygulamaları yapıyorum. Kendi zamanımda Rust ve Go ile yerel-öncelikli araçlar yazıp açık kaynak olarak yayınlıyorum; belgesi olmayan bir sistemle karşılaşınca da nasıl çalıştığını anlayana kadar kurcalıyorum. İstanbul Üniversitesi'nde bilgisayar programcılığı okuyorum ve şu an değerlendirmede olan bir roman yazdım.",
+    /** Kayıt: solda tek cümle, ortada kısa giriş ve üç madde, sağda okuma satırları */
+    statement: {
+      en: "I like building things: apps, websites, tools, whatever the idea needs.",
+      tr: "Bir şeyler yapmayı seviyorum: uygulama, web sitesi, araç; fikir ne gerektiriyorsa.",
     },
-    purpose: {
-      en: "If you'd like to talk about a project, build something together, or contribute to one of my open-source repositories, write to me. You're welcome to write just to chat, too.",
-      tr: "Bir proje hakkında konuşmak, birlikte bir şey yapmak ya da açık kaynak projelerimden birine katkı vermek isterseniz yazın. Sadece sohbet etmek için de yazabilirsiniz.",
+    lead: {
+      en: "I'm Barış, a software developer in Istanbul.",
+      tr: "Ben Barış, İstanbul'da yaşayan bir yazılım geliştiricisiyim.",
     },
-    focusTitle: { en: "What I work on", tr: "Neyle uğraşıyorum" },
-    item1_title: {
-      en: "Technical Leadership & CTO",
-      tr: "Teknik Liderlik & CTO",
-    },
-    item1_desc: {
-      en: "Directing mobile architecture, release pipelines, and engineering standards across active products.",
-      tr: "Aktif ürünlerde mobil mimariyi, sürüm süreçlerini ve mühendislik standartlarını yönetiyorum.",
-    },
-    item2_title: {
-      en: "Systems & Local-First",
-      tr: "Sistemler & Yerel-Öncelikli",
-    },
-    item2_desc: {
-      en: "Building low-level network tools, reverse-engineered protocol clients, and terminal applications in Rust.",
-      tr: "Rust ile düşük seviyeli ağ araçları, tersine mühendislikle çözülmüş protokol istemcileri ve terminal uygulamaları geliştiriyorum.",
-    },
-    item3_title: {
-      en: "Hardware & Production Systems",
-      tr: "Donanım & Üretim Sistemleri",
-    },
-    item3_desc: {
-      en: "Designing end-to-end hardware-software systems deployed in high-throughput production environments.",
-      tr: "Yoğun kullanımlı üretim ortamlarında çalışan uçtan uca donanım-yazılım sistemleri tasarlıyorum.",
-    },
-    protocolsTitle: {
-      en: "Reverse Engineered Protocols & APIs",
-      tr: "Tersine Mühendislikle Çözülen Protokoller & API'lar",
-    },
-    protocolsDesc: {
-      en: "Production implementations built by intercepting, analyzing, and documenting undocumented network protocols:",
-      tr: "Belgelenmemiş ağ protokollerini dinleyerek, analiz ederek ve belgeleyerek geliştirdiğim üretim uygulamaları:",
-    },
-    protocols: {
-      hikvision: {
-        en: "Hikvision ISAPI / CCTV Streaming",
-        tr: "Hikvision ISAPI / CCTV Akışı",
+    notes: [
+      {
+        en: "At Garage.ist, a small product studio, I make iOS and Android apps and websites.",
+        tr: "Küçük bir ürün stüdyosu olan Garage.ist'te iOS ve Android uygulamaları ve web siteleri yapıyorum.",
       },
-      mifare: {
-        en: "Mifare Classic 1K RFID Protocol",
-        tr: "Mifare Classic 1K RFID Protokolü",
+      {
+        en: "On my own time I write local-first tools in Rust and publish them as open source.",
+        tr: "Kendi zamanımda Rust ile yerel-öncelikli araçlar yazıp açık kaynak olarak yayınlıyorum.",
       },
-      thermalPrinter: {
-        en: "ESC/POS Thermal Printer Protocol",
-        tr: "ESC/POS Termal Yazıcı Protokolü",
+      {
+        en: "I've written a novel that is now under review.",
+        tr: "Şu an değerlendirmede olan bir roman yazdım.",
       },
-      rtsp: { en: "RTSP / RTP Video Streaming", tr: "RTSP / RTP Video Akışı" },
-      httpDigest: { en: "HTTP Digest", tr: "HTTP Digest" },
-      tls: { en: "TLS", tr: "TLS" },
-    },
+    ],
+    // Konum İletişim'de gösterildiği için burada tekrar edilmez
+    record: [
+      { label: { en: "Role", tr: "Görev" }, value: { en: "CTO, Garage.ist", tr: "Garage.ist CTO'su" } },
+      { label: { en: "Since", tr: "Başlangıç" }, value: { en: "October 2024", tr: "Ekim 2024" } },
+      { label: { en: "University", tr: "Okul" }, value: { en: "Istanbul University", tr: "İstanbul Üniversitesi" } },
+      { label: { en: "Program", tr: "Bölüm" }, value: { en: "Computer programming", tr: "Bilgisayar programcılığı" } },
+    ],
   },
   projects: {
     sectionLabel: { en: "01 / Projects", tr: "01 / Projeler" },
-    title: { en: "Selected Works", tr: "Seçilmiş Çalışmalar" },
-    garageTitle: { en: "GARAGE.IST PROJECTS", tr: "GARAGE.IST PROJELERİ" },
-    personalTitle: { en: "SCHOOL & INSTITUTIONAL SYSTEMS", tr: "OKUL & KURUMSAL SİSTEMLER" },
-    highlights: { en: "Key Highlights", tr: "Öne Çıkan Özellikler" },
-    techStack: { en: "Technologies & Stack", tr: "Kullanılan Teknolojiler" },
+    title: { en: "Selected work", tr: "Seçilmiş çalışmalar" },
+    /** Öne çıkan kaydın noktalı çizgiyle hizalı satır etiketleri */
+    record: {
+      role: { en: "Role", tr: "Rol" },
+      year: { en: "Year", tr: "Yıl" },
+      stack: { en: "Stack", tr: "Teknoloji" },
+    },
+    explore: { en: "Explore", tr: "İncele" },
+    /** Bölüm sonundaki okuma: sayılar veriden hesaplanır */
+    index: {
+      garage: { en: "Garage.ist projects", tr: "Garage.ist projeleri" },
+      shipped: { en: "Shipped products", tr: "Yayınlanan ürünler" },
+      all: { en: "All projects", tr: "Tüm projeler" },
+    },
+    highlights: { en: "Key highlights", tr: "Öne çıkan özellikler" },
+    techStack: { en: "Technologies & stack", tr: "Kullanılan teknolojiler" },
   },
   github: {
     sectionLabel: { en: "02 / GitHub", tr: "02 / GitHub" },
-    title: { en: "Open Source", tr: "Açık Kaynak" },
+    title: { en: "Open source", tr: "Açık kaynak" },
     featured: { en: "Open-source projects", tr: "Açık kaynak projeler" },
     viewRepo: { en: "View on GitHub", tr: "GitHub'da gör" },
-    contributionsLabel: { en: "CONTRIBUTIONS", tr: "KATKILAR" },
-    publicRepos: { en: "PUBLIC REPOS", tr: "AÇIK REPOLAR" },
-    organizations: { en: "GITHUB ORGANIZATIONS", tr: "GITHUB ORGANİZASYONU" },
-    yearContributions: { en: "CONTRIBUTIONS · LAST YEAR", tr: "KATKI · SON 1 YIL" },
-    activity: { en: "CONTRIBUTION ACTIVITY", tr: "KATKI AKTİVİTESİ" },
-    langDist: { en: "LANGUAGE DISTRIBUTION", tr: "DİL DAĞILIMI" },
+    contributionsLabel: { en: "Contributions", tr: "Katkılar" },
+    publicRepos: { en: "Public repos", tr: "Açık repolar" },
+    organizations: { en: "GitHub organizations", tr: "GitHub organizasyonu" },
+    yearContributions: { en: "Contributions · last year", tr: "Katkı · son 1 yıl" },
+    activity: { en: "Contribution activity", tr: "Katkı aktivitesi" },
+    langDist: { en: "Language distribution", tr: "Dil dağılımı" },
     noLangData: { en: "No language data available", tr: "Dil verisi bulunamadı" },
   },
   writing: {
     sectionLabel: { en: "03 / Publications", tr: "03 / Yayınlar" },
     title: { en: "Publications", tr: "Yayınlar" },
+    /** Katalog kaydı satır etiketleri */
+    record: {
+      genre: { en: "Genre", tr: "Tür" },
+      form: { en: "Form", tr: "Biçim" },
+      // Ödül kazanılmış gibi okunmasın: kitap yarışmaya başvurdu, sonuç bekleniyor
+      award: { en: "Submitted to", tr: "Başvuru" },
+    },
     book: {
-      genre: { en: "Psychological Fiction / Drama", tr: "Psikolojik Kurgu / Drama" },
+      title: { en: "The Sins of the Fathers", tr: "Babaların Günahları" },
+      genre: { en: "Psychological fiction · drama", tr: "Psikolojik kurgu · drama" },
+      form: { en: "Novel", tr: "Roman" },
+      award: { en: "Everest First Novel Award", tr: "Everest İlk Roman Ödülü" },
       desc: {
         en: "A three-generation family saga stretching from the haunted streets of Scotland to the soulless towers of Los Angeles. A psychological family epic tracing ancestral sins, moral responsibility, and man's reckoning with his own conscience.",
         tr: "İskoçya'nın tekinsiz sokaklarından Los Angeles'ın ruhsuz kulelerine uzanan üç nesillik bir aile hikâyesi. Babadan oğula aktarılan günahların, ahlaki sorumluluğun ve insanın kendi vicdanıyla hesaplaşmasının izini süren psikolojik bir aile destanı.",
@@ -179,23 +171,19 @@ export const i18nData = {
         en: "The possibility of spiritual rebirth against existential despair",
         tr: "Varoluşsal umutsuzluğa karşı yeniden doğuş ihtimali",
       },
-      visitSite: { en: "Visit Official Site", tr: "Resmi Siteyi Ziyaret Et" },
-      status: {
-        en: "Novel · Under Review (Everest First Novel Award)",
-        tr: "Roman · Değerlendirmede (Everest İlk Roman Ödülü)",
-      },
-      badge: { en: "Under review", tr: "Değerlendirmede" },
+      visitSite: { en: "Visit official site", tr: "Resmi siteyi ziyaret et" },
+      status: { en: "Under review", tr: "Değerlendirmede" },
     },
   },
   contact: {
     sectionLabel: { en: "05 / Contact", tr: "05 / İletişim" },
-    title: { en: "Let's Connect", tr: "İletişime Geçin" },
+    title: { en: "Let's connect", tr: "İletişime geçin" },
     desc: {
       en: "Open for compelling conversations — collaboration opportunities, open source discussions, or anything worth discussing.",
       tr: "İlgi çekici sohbetlere açığım — işbirliği teklifleri, açık kaynak tartışmaları veya konuşmaya değer herhangi bir şey.",
     },
     email: { en: "Email", tr: "E-posta" },
-    location: { en: "LOCATION", tr: "KONUM" },
+    location: { en: "Location", tr: "Konum" },
     locationValue: { en: "Istanbul, Turkey", tr: "İstanbul, Türkiye" },
   },
 } as const;

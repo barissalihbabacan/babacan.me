@@ -54,7 +54,7 @@ export default function ArchitectureDiagram({
 
   if (hasError && source) {
     return (
-      <pre className="overflow-x-auto border border-primary/20 bg-surface-container/20 p-4 font-label-mono text-xs leading-relaxed text-on-surface-variant">
+      <pre className="overflow-x-auto border border-dotted border-on-surface/25 p-4 font-label-mono text-xs leading-relaxed text-on-surface-variant">
         {source.trim()}
       </pre>
     );
@@ -65,7 +65,7 @@ export default function ArchitectureDiagram({
   }
 
   return (
-    <div className="border border-primary/20 bg-surface-container/20 p-4 sm:p-6">
+    <div className="border border-dotted border-on-surface/25 p-4 sm:p-6">
       <div
         ref={containerRef}
         role="img"

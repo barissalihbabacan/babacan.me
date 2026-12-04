@@ -1,6 +1,8 @@
+import { Fragment } from "react";
 import Box from "@/Components/Box";
 import Text from "@/Components/Text";
 import TextLink from "@/Components/TextLink";
+import TwinkleDots from "@/Components/TwinkleDots";
 import { type Locale } from "@/I18n";
 import { UI_DICTIONARY } from "@/Data/i18nData";
 
@@ -9,45 +11,57 @@ export interface FooterProps {
 }
 
 const LINK_CLASS =
-  "inline-flex items-center min-h-9 text-on-surface-variant hover:text-primary transition-colors";
+  "hover:text-primary inline-flex items-center min-h-9 transition-colors duration-(--motion-fast-val)";
 
+/** Header ile aynı çubuksuz HUD satırı: solda Doto monogram, sağda `·` ile ayrılmış mono bağlantılar */
 export default function Footer({ currentLocale }: FooterProps) {
   const isTr = currentLocale === "tr";
   const { nav } = UI_DICTIONARY;
+  const links = [
+    { href: `/${currentLocale}/${isTr ? "projeler" : "projects"}`, label: nav.projects[currentLocale] },
+    { href: `/cv/Baris_Salih_Babacan_CV_${isTr ? "TR" : "EN"}.pdf`, label: "CV", download: true },
+    { href: `/${currentLocale}#contact`, label: nav.contact[currentLocale] },
+  ];
 
   return (
-    <Box as="footer" className="border-t border-primary/30 py-10">
-      <Box className="max-w-container-max mx-auto px-margin-desktop flex flex-col items-center text-center md:flex-row md:items-center md:justify-between md:text-left gap-6">
-        <TextLink
-          href={`/${currentLocale}`}
-          className="font-label-mono text-sm text-on-surface-variant hover:text-on-surface transition-colors flex items-center justify-center gap-2 min-h-9"
-        >
-          <Text as="span" className="text-primary text-xs" aria-hidden="true">
-            ■
-          </Text>
-          babacan.me
-        </TextLink>
-        <Box
-          as="nav"
-          aria-label={nav.footer[currentLocale]}
-          className="flex flex-wrap justify-center gap-x-6 gap-y-2 font-label-mono text-label-xs uppercase tracking-widest"
-        >
-          <TextLink className={LINK_CLASS} href={`/${currentLocale}/${isTr ? "projeler" : "projects"}`}>
-            {nav.projects[currentLocale]}
-          </TextLink>
+    <Box as="footer" className="pt-8 pb-8">
+      <Box className="max-w-container-max mx-auto px-margin-desktop">
+        <Box className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 font-label-mono text-label-sm">
+          {/* Header'daki Doto monogram; görününce yazılır */}
           <TextLink
-            className={LINK_CLASS}
-            href={`/cv/Baris_Salih_Babacan_CV_${isTr ? "TR" : "EN"}.pdf`}
-            download
+            href={`/${currentLocale}`}
+            aria-label={nav.home[currentLocale]}
+            data-dot-host=""
+            className="relative font-dot font-bold text-2xl leading-none text-on-surface hover:text-primary inline-flex items-center min-h-9 transition-colors duration-(--motion-fast-val)"
           >
-            CV
+            <Text as="span" aria-hidden="true">
+              BSB
+            </Text>
+            <TwinkleDots />
           </TextLink>
-          <TextLink className={LINK_CLASS} href={`/${currentLocale}#contact`}>
-            {nav.contact[currentLocale]}
-          </TextLink>
-        </Box>
-        <Box className="font-label-mono text-label-xs text-on-surface-variant/70 uppercase tracking-widest">
-          © 2026 Barış Salih Babacan
+
+          <Box
+            as="nav"
+            aria-label={nav.footer[currentLocale]}
+            className="flex flex-wrap items-center gap-3 text-on-surface-variant"
+          >
+            {links.map((link, i) => (
+              <Fragment key={link.href}>
+                {i > 0 ? (
+                  <Text as="span" aria-hidden="true">
+                    ·
+                  </Text>
+                ) : null}
+                <TextLink className={LINK_CLASS} href={link.href} download={link.download}>
+                  {link.label}
+                </TextLink>
+              </Fragment>
+            ))}
+            <Text as="span" aria-hidden="true">
+              ·
+            </Text>
+            <Text as="span">© 2026</Text>
+          </Box>
         </Box>
       </Box>
     </Box>

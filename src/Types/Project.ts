@@ -12,16 +12,6 @@ export interface ProjectScreenshot {
 }
 
 /**
- * 1200x627 kapak görseli modeli.
- * WebP formatında srcset desteği ve sosyal medya paylaşım önizlemeleri için optimize edilmiş OG görseli.
- */
-export interface ProjectCover {
-  readonly webp: string;
-  readonly webp2x: string;
-  readonly og: string;
-}
-
-/**
  * Bir projenin tüm detaylarını, mimari metinlerini ve meta verilerini tanımlayan ana veri modeli.
  */
 export interface ProjectData {
@@ -46,7 +36,6 @@ export interface ProjectData {
   readonly tech: readonly string[];
   readonly githubUrl?: string;
   readonly liveUrl?: string;
-  readonly cover?: ProjectCover;
   readonly screenshots?: readonly ProjectScreenshot[];
   /** Gerçek kullanıcılara ulaşmış ürün; ana sayfadaki yayınlanan ürün sayısı bu alandan hesaplanır. */
   readonly shipped?: boolean;

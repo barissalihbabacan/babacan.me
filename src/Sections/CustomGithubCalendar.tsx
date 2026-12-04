@@ -5,16 +5,23 @@ import { loadGithubData, type ContributionDay } from "@/Utils/githubData";
 import Box from "@/Components/Box";
 import Text from "@/Components/Text";
 import { type Locale } from "@/I18n";
-import { Colors, ContributionColors } from "@/DesignSystem";
+import type { CSSProperties } from "react";
+import { Colors, ContributionColors, Spacing } from "@/DesignSystem";
 
-// Katkı basamakları: boş, açık, orta, parlak altın ve en yüksek (kontrast notları ContributionColors'ta)
+// Katkı basamakları: boş, açık, orta, parlak gri ve en yüksek beyaz (kontrast notları ContributionColors'ta)
 const LEVEL_COLORS: readonly string[] = [
-  Colors.Surface,
+  Colors.SurfaceContainerHighest,
   ContributionColors.Low,
   ContributionColors.Medium,
   ContributionColors.High,
   Colors.Primary,
 ];
+
+// Sütunun en dar hali sarmalayıcıda tanımlanır; ay etiketleri ve hafta sütunları aynı izi paylaşır
+const CALENDAR_STYLE: CSSProperties & Record<"--calendar-col", string> = { "--calendar-col": Spacing.CalendarColumn };
+
+/** Hafta sütunları: en az CalendarColumn, geniş ekranda kartı doldurana kadar eşit büyür */
+const columnsOf = (count: number): string => `repeat(${count}, minmax(var(--calendar-col), 1fr))`;
 
 const MONTH_NAMES_TR: readonly string[] = [
   "Oca", "Şub", "Mar", "Nis", "May", "Haz",
@@ -34,11 +41,11 @@ export default function CustomGithubCalendar({ lang = "tr" }: CustomGithubCalend
   const [days, setDays] = useState<readonly ContributionDay[]>([]);
   const [loading, setLoading] = useState(true);
   const [totalContributions, setTotalContributions] = useState<number | null>(null);
-  const rootRef = useRef<HTMLDivElement>(null);
+  const scrollerRef = useRef<HTMLDivElement>(null);
 
   // Dar ekranda takvim yatay kayar; en güncel haftalar görünsün diye en sağa kaydır
   useEffect(() => {
-    const scroller = rootRef.current?.parentElement;
+    const scroller = scrollerRef.current;
     if (scroller && days.length) {
       scroller.scrollLeft = scroller.scrollWidth;
     }
@@ -92,13 +99,13 @@ export default function CustomGithubCalendar({ lang = "tr" }: CustomGithubCalend
   });
 
   return (
-    <Box ref={rootRef} className="w-full flex flex-col gap-2 select-none">
+    <Box className="w-full flex flex-col gap-2 select-none">
       <Box className="flex items-center justify-between text-xs text-on-surface-variant font-label-mono mb-2">
         <Text as="span">
           {loading
             ? lang === "tr"
-              ? "Katkı takvimi yükleniyor..."
-              : "Loading contribution graph..."
+              ? "Katkı takvimi yükleniyor"
+              : "Loading contribution graph"
             : totalContributions !== null
               ? lang === "tr"
                 ? `Son 1 yılda ${totalContributions.toLocaleString("tr-TR")} katkı`
@@ -110,66 +117,73 @@ export default function CustomGithubCalendar({ lang = "tr" }: CustomGithubCalend
 
         {/* Lejant */}
         <Box className="flex items-center gap-1.5">
-          <Text as="span" className="text-label-2xs text-on-surface-variant/70 uppercase tracking-wider">
+          <Text as="span" className="text-label-xs text-on-surface-variant/70">
             {lang === "tr" ? "Az" : "Less"}
           </Text>
           {LEVEL_COLORS.map((color, index) => (
             <Box
               key={index}
-              className="w-2.5 h-2.5 rounded-[1px] border border-white/5"
+              className="size-2.5"
               style={{ backgroundColor: color }}
             />
           ))}
-          <Text as="span" className="text-label-2xs text-on-surface-variant/70 uppercase tracking-wider">
+          <Text as="span" className="text-label-xs text-on-surface-variant/70">
             {lang === "tr" ? "Çok" : "More"}
           </Text>
         </Box>
       </Box>
 
-      {/* Takvim Izgarası */}
-      <Box className="overflow-x-auto pb-2 scrollbar-thin">
-        <Box className="min-w-[720px] flex flex-col gap-1">
-          {/* Ay Başlıkları */}
-          <Box className="flex text-label-2xs font-label-mono text-on-surface-variant/60 h-4 relative">
-            {monthLabels.map((m, idx) => (
-              <Text
-                as="span"
-                key={idx}
-                className="absolute"
-                style={{ left: `${(m.weekIndex / Math.max(weeks.length, 52)) * 100}%` }}
-              >
-                {m.name}
-              </Text>
-            ))}
+      {/* Takvim Izgarası: ay etiketleri haftalarla aynı sütun izini kullanır, kök yazı boyutu değişse de hizalı kalır */}
+      <Box ref={scrollerRef} className="overflow-x-auto pb-2 scrollbar-thin">
+        {loading && weeks.length === 0 ? (
+          <Box className="h-28 w-full flex items-center justify-center border border-dotted border-on-surface/25">
+            <Text as="span" className="font-label-mono text-xs text-on-surface-variant">
+              {lang === "tr" ? "Yükleniyor" : "Loading"}
+            </Text>
           </Box>
-
-          {/* 7 Satırlık Hafta Sütunları */}
-          <Box className="flex gap-[3px]">
-            {loading && weeks.length === 0 ? (
-              <Box className="h-28 w-full flex items-center justify-center border border-primary/20 bg-surface-container/20">
-                <Text as="span" className="font-label-mono text-xs text-on-surface-variant">
-                  {lang === "tr" ? "Yükleniyor..." : "Loading..."}
+        ) : (
+          <Box className="w-full flex flex-col gap-1" style={CALENDAR_STYLE}>
+            {/* Ay Başlıkları */}
+            <Box
+              className="grid h-4 text-label-xs font-label-mono text-on-surface-variant/60"
+              style={{ gridTemplateColumns: columnsOf(weeks.length) }}
+            >
+              {monthLabels.map((m) => (
+                <Text
+                  as="span"
+                  key={`${m.name}-${m.weekIndex}`}
+                  className="whitespace-nowrap"
+                  style={{ gridColumn: `${m.weekIndex + 1} / span 4`, gridRow: 1 }}
+                >
+                  {m.name}
                 </Text>
-              </Box>
-            ) : (
-              weeks.map((week, wIdx) => (
-                <Box key={wIdx} className="flex flex-col gap-[3px]">
-                  {week.map((day) => {
-                    const color = LEVEL_COLORS[day.level] ?? LEVEL_COLORS[0];
-                    return (
-                      <Box
-                        key={day.date}
-                        title={`${day.date}: Level ${day.level}`}
-                        className="w-[11px] h-[11px] rounded-[1px] transition-colors hover:scale-125"
-                        style={{ backgroundColor: color }}
-                      />
-                    );
-                  })}
-                </Box>
-              ))
-            )}
+              ))}
+            </Box>
+
+            {/* 7 satırlık hafta sütunları */}
+            <Box
+              className="grid grid-rows-7 grid-flow-col"
+              style={{ gridTemplateColumns: columnsOf(weeks.length) }}
+            >
+              {weeks.map((week, wIdx) =>
+                week.map((day, dIdx) => (
+                  // Kare hücre; içindeki kare sütunla birlikte büyür, aradaki boşluk da orantılı kalır
+                  <Box
+                    key={day.date}
+                    title={`${day.date}: Level ${day.level}`}
+                    className="aspect-square p-[12.5%]"
+                    style={{ gridColumn: wIdx + 1, gridRow: dIdx + 1 }}
+                  >
+                    <Box
+                      className="size-full"
+                      style={{ backgroundColor: LEVEL_COLORS[day.level] ?? LEVEL_COLORS[0] }}
+                    />
+                  </Box>
+                )),
+              )}
+            </Box>
           </Box>
-        </Box>
+        )}
       </Box>
     </Box>
   );

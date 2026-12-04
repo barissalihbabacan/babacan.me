@@ -3,12 +3,11 @@
 import { usePathname } from "next/navigation";
 import { type Locale } from "@/I18n";
 import { UI_DICTIONARY } from "@/Data/i18nData";
-import { ButtonSize, ButtonVariant } from "@/DesignSystem";
-import Button from "@/Components/Button";
 import Box from "@/Components/Box";
 import Text from "@/Components/Text";
 import TextLink from "@/Components/TextLink";
 import NavigationDownloadGlyph from "@/Components/NavigationDownloadGlyph";
+import TwinkleDots from "@/Components/TwinkleDots";
 
 interface NavigationHeaderProps {
   readonly currentLocale: Locale;
@@ -25,6 +24,8 @@ export default function NavigationHeader({ currentLocale }: NavigationHeaderProp
   const pathname = usePathname() || `/${currentLocale}`;
   const targetLocale: Locale = currentLocale === "tr" ? "en" : "tr";
   const { nav, hero } = UI_DICTIONARY;
+  // Ana sayfada satır Hero'nun kadraj köşelerinin içine girer; diğer sayfalarda içerikle aynı hizadadır
+  const isHome = pathname === `/${currentLocale}`;
 
   // Mevcut yolun dil önekini hedef dille değiştirir (/tr/... -> /en/...)
   const switchLocalePath = pathname.startsWith(`/${currentLocale}`)
@@ -48,46 +49,52 @@ export default function NavigationHeader({ currentLocale }: NavigationHeaderProp
     <>
       <TextLink
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-100 focus:px-4 focus:py-2 focus:bg-primary focus:text-surface font-label-mono text-xs uppercase tracking-widest focus:outline-none focus:ring-2 focus:ring-primary"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-100 focus:px-4 focus:py-2 focus:bg-primary focus:text-surface font-label-mono text-xs"
       >
         {nav.skipToContent[currentLocale]}
       </TextLink>
+      {/* Çubuksuz HUD satırı: zemin ve kenarlık yok, Hero'nun kadraj köşelerinin içinde durur */}
       <Box
         as="header"
-        className="fixed top-0 left-0 w-full z-50 h-16 border-b border-primary/30 bg-surface/92 backdrop-blur-sm"
+        className="absolute top-0 left-0 w-full z-50 pt-8"
         aria-label={nav.mainNav[currentLocale]}
       >
-        <Box className="max-w-container-max mx-auto px-margin-desktop h-full flex items-center justify-between">
-          <TextLink
-            href={`/${currentLocale}`}
-            className="font-label-mono text-label-mono text-on-surface tracking-tighter flex items-center gap-2 cursor-pointer"
-          >
-            <Text as="span" className="text-primary text-xs" aria-hidden="true">
-              ■
-            </Text>
-            babacan.me
-          </TextLink>
-
-          <Box className="flex items-center gap-gutter">
+        <Box className="max-w-container-max mx-auto px-margin-desktop">
+          <Box className={`${isHome ? "px-6" : ""} flex items-center justify-between gap-4 font-label-mono text-label-sm`}>
+            {/* Doto monogram; başlıklar gibi birkaç noktası rastgele söner */}
             <TextLink
-              href={switchLocalePath}
-              onClick={handleLanguageSwitch}
-              className="font-label-mono text-label-mono uppercase tracking-(--tracking-wide-mono-val) text-on-surface-variant hover:text-primary [transition:color_var(--motion-standard-val)] cursor-pointer border border-primary/30 px-2.5 min-h-9 min-w-9 inline-flex items-center justify-center text-label-sm"
-              aria-label={nav.switchLang[currentLocale]}
+              href={`/${currentLocale}`}
+              aria-label={nav.home[currentLocale]}
+              data-dot-host=""
+              className="relative font-dot font-bold text-2xl leading-none text-on-surface hover:text-primary inline-flex items-center min-h-9 transition-colors duration-(--motion-fast-val)"
             >
-              {currentLocale === "tr" ? "EN" : "TR"}
+              <Text as="span" aria-hidden="true">
+                BSB
+              </Text>
+              <TwinkleDots />
             </TextLink>
 
-            <Button
-              href={cvHref}
-              download
-              variant={ButtonVariant.Outline}
-              size={ButtonSize.Small}
-              iconPosition="start"
-              icon={<NavigationDownloadGlyph />}
-            >
-              {hero.downloadCV[currentLocale]}
-            </Button>
+            <Box className="flex items-center gap-3 text-on-surface-variant">
+              <TextLink
+                href={switchLocalePath}
+                onClick={handleLanguageSwitch}
+                className="hover:text-primary inline-flex items-center min-h-9 transition-colors duration-(--motion-fast-val)"
+                aria-label={nav.switchLang[currentLocale]}
+              >
+                {currentLocale === "tr" ? "EN" : "TR"}
+              </TextLink>
+              <Text as="span" aria-hidden="true">
+                ·
+              </Text>
+              <TextLink
+                href={cvHref}
+                download
+                className="hover:text-primary inline-flex items-center justify-end gap-1.5 min-h-9 w-(--nav-cv-link-val) transition-colors duration-(--motion-fast-val)"
+              >
+                <NavigationDownloadGlyph />
+                {hero.downloadCV[currentLocale]}
+              </TextLink>
+            </Box>
           </Box>
         </Box>
       </Box>

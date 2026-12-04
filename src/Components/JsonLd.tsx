@@ -34,7 +34,6 @@ export default function JsonLd({ lang, selectedProjectSlug }: JsonLdProps) {
       "Offline-First Software Architecture",
       "Network Protocol Reverse Engineering",
       "Rust Systems Programming",
-      "Go (Golang)",
       "React 19 & TypeScript",
       "Content-Addressable Storage (CAS)",
       "Node.js & MongoDB",
@@ -79,7 +78,6 @@ export default function JsonLd({ lang, selectedProjectSlug }: JsonLdProps) {
       name: project.title[lang] ?? project.title.en,
       description: project.description[lang] ?? project.description.en,
       programmingLanguage: project.tech.join(", "),
-      ...(project.cover && { image: `${BASE_URL}${project.cover.og}` }),
       author: {
         "@id": `${BASE_URL}/#person`,
       },

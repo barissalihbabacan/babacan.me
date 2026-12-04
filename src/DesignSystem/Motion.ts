@@ -7,20 +7,18 @@ export enum MotionDuration {
   Fast = "150ms",
   Standard = "300ms",
   Slow = "500ms",
-  ScrollIndicatorCycle = "1800ms",
+  /** JS ölçümü hiç bitmezse (eski tarayıcı) gizlenen nokta yazının yine de görüneceği an */
+  DotRevealFallback = "3s",
+  /** Hero kaydırma göstergesinde bir noktanın sütunu baştan sona geçişi; 3 tur 5 saniyenin altında kalır */
+  ScrollCue = "1.5s",
 }
 
 export enum MotionEasing {
-  Linear = "linear",
-  Standard = "cubic-bezier(0.4, 0, 0.2, 1)",
+  /** Sitenin tek ivmelenme eğrisi */
   OutExpo = "cubic-bezier(0.16, 1, 0.3, 1)",
-  InOutCubic = "cubic-bezier(0.65, 0, 0.35, 1)",
 }
 
 export enum MotionTransform {
   None = "translateY(0)",
-  CardHoverLift = "translateY(-4px)",
-  ScrollRevealOffset = "translateY(40px)",
-  /** Hero kaydırma göstergesindeki noktanın düşüşü; nokta görünürken fare çerçevesinin içinde kalır */
-  ScrollDropEnd = "translateY(140%)",
+  ScrollRevealOffset = "translateY(8px)",
 }

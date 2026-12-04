@@ -29,7 +29,7 @@ const FIELD_STYLE: TokenStyle = {
   "--field-radius": CornerRoundness.Small,
   "--field-font": FontFamily.Sans,
   "--field-fs": FontSize.BodyMedium,
-  "--field-duration": MotionDuration.Standard,
+  "--field-duration": MotionDuration.Fast,
 };
 
 const LABEL_STYLE: TokenStyle = {
@@ -37,7 +37,7 @@ const LABEL_STYLE: TokenStyle = {
   "--label-fs": FontSize.LabelExtraSmall,
   "--label-fg": Colors.OnSurfaceVariant,
   "--label-gap": Spacing.Unit,
-  letterSpacing: LetterSpacing.WideMono,
+  letterSpacing: LetterSpacing.MonoLabel,
 };
 
 const HINT_STYLE: TokenStyle = {
@@ -81,7 +81,7 @@ export default function InputField({
 
   return (
     <div className="flex flex-col gap-(--label-gap)" style={LABEL_STYLE}>
-      <label htmlFor={id} className="uppercase font-(family-name:--label-font) text-(length:--label-fs) text-(--label-fg)">
+      <label htmlFor={id} className="font-(family-name:--label-font) text-(length:--label-fs) text-(--label-fg)">
         {label}
       </label>
       <input
@@ -97,7 +97,7 @@ export default function InputField({
         onChange={(event: ChangeEvent<HTMLInputElement>) => onChange(event.target.value)}
         style={FIELD_STYLE}
         className={
-          "w-full border min-h-(--field-min-h) px-(--field-px) py-(--field-py) rounded-(--field-radius) " +
+          "w-full select-text border min-h-(--field-min-h) px-(--field-px) py-(--field-py) rounded-(--field-radius) " +
           "bg-(--field-bg) text-(--field-fg) placeholder:text-(--field-placeholder) " +
           "font-(family-name:--field-font) text-(length:--field-fs) transition-colors duration-(--field-duration) " +
           (error ? "border-(--field-border-error)" : "border-(--field-border) focus:border-(--field-border-focus)")

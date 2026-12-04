@@ -14,16 +14,16 @@ export default function NotFoundView() {
       <Box
         as="nav"
         aria-label="Breadcrumb"
-        className="mb-8 font-label-mono text-xs text-on-surface-variant/70 uppercase tracking-widest flex items-center gap-2"
+        className="mb-8 font-label-mono text-xs text-on-surface-variant/70 flex items-center gap-2"
       >
         <TextLink href="/tr" className="hover:text-primary transition-colors">
-          Ana Sayfa
+          Ana sayfa
         </TextLink>
         <Text as="span" aria-hidden="true">/</Text>
         <Text as="span" className="text-primary">404</Text>
       </Box>
 
-      <Box as="header" className="border-b border-primary/30 pb-10 mb-12">
+      <Box as="header" className="border-b border-dotted border-on-surface/25 pb-10 mb-12">
         <Text variant={TextVariant.Label} className="text-sm text-primary mb-4">
           404 — Sayfa Bulunamadı / Page Not Found
         </Text>
@@ -37,7 +37,7 @@ export default function NotFoundView() {
 
       <Box className="flex flex-wrap gap-4">
         <Button href="/tr" variant={ButtonVariant.Filled} size={ButtonSize.Large}>
-          Ana Sayfa
+          Ana sayfa
         </Button>
         <Button href="/tr/projeler" variant={ButtonVariant.Muted} size={ButtonSize.Large}>
           Projeler

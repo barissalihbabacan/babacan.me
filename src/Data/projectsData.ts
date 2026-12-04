@@ -22,7 +22,6 @@ export interface ProjectData {
   tech: string[];
   githubUrl?: string;
   liveUrl?: string;
-  cover?: ProjectCover;
   screenshots?: ProjectScreenshot[];
   /** Gercek kullaniciya ulasan urun; ana sayfadaki "yayinlanan urun" sayisi bundan hesaplanir. */
   shipped?: boolean;
@@ -37,59 +36,6 @@ export interface ProjectScreenshot {
 
 /** 1200x627 kapak: `webp`/`webp2x` sayfada (srcset); `og` paylasim onizlemesi icin
  * src/public/og/ altindaki ~45 KB JPEG (2400px PNG, WhatsApp gibi istemcilerin sinirini asiyordu). */
-export interface ProjectCover {
-  webp: string;
-  webp2x: string;
-  /** Site koku goreli yol, orn. "/og/osmos.jpg". */
-  og: string;
-}
-
-// Kapaklar Firebase Storage'da (babacan-sites bucket, linkedin/ klasoru).
-const STORAGE_BASE =
-  "https://firebasestorage.googleapis.com/v0/b/babacan-sites.firebasestorage.app/o/linkedin%2F";
-
-const COVERS = {
-  osmos: {
-    webp: `${STORAGE_BASE}osmos-featured-1200.webp?alt=media&token=35128fab-9954-4196-8e55-d7535ebe5912`,
-    webp2x: `${STORAGE_BASE}osmos-featured-2400.webp?alt=media&token=97e7d8bc-52c0-4e49-ab83-ffd2e955a66b`,
-    og: "/og/osmos.jpg",
-  },
-  mythos: {
-    webp: `${STORAGE_BASE}mythos-featured-1200.webp?alt=media&token=9f38de20-3872-48a1-afc1-0026c0180d25`,
-    webp2x: `${STORAGE_BASE}mythos-featured-2400.webp?alt=media&token=979d1694-eeca-49a4-85a5-8264348303cc`,
-    og: "/og/mythos.jpg",
-  },
-  sortify: {
-    webp: `${STORAGE_BASE}sortify-featured-1200.webp?alt=media&token=7ae596d0-590f-4997-889a-c63730309981`,
-    webp2x: `${STORAGE_BASE}sortify-featured-2400.webp?alt=media&token=fb093bc2-fcd6-4282-9a72-e8973020a1aa`,
-    og: "/og/sortify.jpg",
-  },
-  plusTv: {
-    webp: `${STORAGE_BASE}plustv-featured-1200.webp?alt=media&token=c6c8280f-35db-4851-ba62-edc0666f01a0`,
-    webp2x: `${STORAGE_BASE}plustv-featured-2400.webp?alt=media&token=126acffb-7c72-4d31-ac1f-cc85d2da527c`,
-    og: "/og/plus-tv.jpg",
-  },
-  qpass: {
-    webp: `${STORAGE_BASE}qpass-featured-1200.webp?alt=media&token=a01df62c-97df-466f-bcc6-f0ea321ca321`,
-    webp2x: `${STORAGE_BASE}qpass-featured-2400.webp?alt=media&token=5df67c65-4fb9-4b17-94a9-9db83c313b7d`,
-    og: "/og/qpass.jpg",
-  },
-  itrms: {
-    webp: `${STORAGE_BASE}itrms-featured-1200.webp?alt=media&token=98e7fbd6-97b4-462d-b5d9-6ee35eb37895`,
-    webp2x: `${STORAGE_BASE}itrms-featured-2400.webp?alt=media&token=7abfcaad-63e8-46cd-8c9d-0e273e84074e`,
-    og: "/og/itrms.jpg",
-  },
-  rulesort: {
-    webp: "/covers/rulesort-1200.webp",
-    webp2x: "/covers/rulesort-2400.webp",
-    og: "/og/rulesort.jpg",
-  },
-  blocknest: {
-    webp: "/covers/blocknest-1200.webp",
-    webp2x: "/covers/blocknest-2400.webp",
-    og: "/og/blocknest.jpg",
-  },
-} satisfies Record<string, ProjectCover>;
 
 /** liveUrl dugmesinin metni: magaza linkleri magaza adiyla gosterilir. */
 export function liveLinkLabel(url: string, lang: "en" | "tr"): string {
@@ -123,7 +69,7 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
       en: "Version control for your own files that runs entirely on your machine; syncing between devices comes next.",
       tr: "Dosyalarınızın sürümlerini tamamen kendi bilgisayarınızda tutan bir sürüm kontrol aracı; cihazlar arası senkronizasyon sırada.",
     },
-    category: { en: "Local-First · Version Control", tr: "Yerel-Öncelikli · Sürüm Kontrolü" },
+    category: { en: "Local-first · Version control", tr: "Yerel-öncelikli · Sürüm kontrolü" },
     status: { en: "Alpha", tr: "Alpha" },
     year: { en: "2026–", tr: "2026–" },
     role: { en: "Founder & Lead Developer", tr: "Kurucu & Baş Geliştirici" },
@@ -172,7 +118,6 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
     },
     tech: ["Rust", "Tauri", "React", "TypeScript", "SQLite", "BLAKE3", "Local-First"],
     githubUrl: "https://github.com/Osmos-App/osmos-core",
-    cover: COVERS.osmos,
   },
   mythos: {
     title: { en: "Mythos", tr: "Mythos" },
@@ -181,7 +126,7 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
       tr: "Romancıların karakterleri, mekânları ve bölümleri kendilerine ait düz dosyalarda düzenlediği bir yazım uygulaması.",
     },
     category: { en: "App · Tooling", tr: "Uygulama · Araçlar" },
-    status: { en: "In Development", tr: "Geliştirme Aşamasında" },
+    status: { en: "In development", tr: "Geliştirme aşamasında" },
     year: { en: "2026", tr: "2026" },
     role: { en: "Creator & Developer", tr: "Kurucu & Geliştirici" },
     description: {
@@ -228,7 +173,6 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
     },
     tech: ["Tauri", "Rust", "React", "TypeScript"],
     githubUrl: "https://github.com/mythoside/mythoside-core",
-    cover: COVERS.mythos,
   },
   qpass: {
     shipped: true,
@@ -239,7 +183,7 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
     },
     category: { en: "Hardware · IoT", tr: "Donanım · IoT" },
     status: { en: "Completed", tr: "Tamamlandı" },
-    year: { en: "3 School Years", tr: "3 Eğitim Yılı" },
+    year: { en: "3 school years", tr: "3 eğitim yılı" },
     role: { en: "System Architect", tr: "Sistem Mimarı" },
     description: {
       en: "Q-PASS is a hardware-backed RFID access control and meal-tracking system that ran in production at Haydarpaşa MTAL for three school years, serving 120–150 people a day. Custom 3D-printed RFID reader units run C++ microcontroller firmware, bridging over RS-232/USB serial interfaces to a Python background service and a PHP/MySQL web management dashboard for access logging and meal quota tracking.",
@@ -281,7 +225,6 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
       ],
     },
     tech: ["C++ / Arduino", "Python", "PHP", "MySQL", "RFID", "Serial Protocol"],
-    cover: COVERS.qpass,
   },
   gayrimenkuldunyasi: {
     title: { en: "Gayrimenkul Dünyası", tr: "Gayrimenkul Dünyası" },
@@ -289,7 +232,7 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
       en: "Real estate news and listings gathered from many sources into one place.",
       tr: "Farklı kaynaklardaki gayrimenkul haberlerini ve ilanlarını tek yerde toplayan bir platform.",
     },
-    category: { en: "Web · Full-Stack", tr: "Web · Full-Stack" },
+    category: { en: "Web · Full-stack", tr: "Web · Full-stack" },
     status: { en: "Active", tr: "Aktif" },
     year: { en: "Garage.ist", tr: "Garage.ist" },
     role: {
@@ -391,7 +334,6 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
     },
     tech: ["SwiftUI", "Swift", "Firebase", "Cloud Functions", "StoreKit 2", "mDNS"],
     liveUrl: "https://apps.apple.com/app/id6759790866",
-    cover: COVERS.sortify,
     screenshots: [
       {
         src: "/screenshots/sortify/iphone_1.webp",
@@ -487,7 +429,6 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
     },
     tech: ["Kotlin", "Java", "Android", "Wireshark", "HTTP Digest", "ConnectSDK"],
     liveUrl: "https://play.google.com/store/apps/details?id=com.plus.plustvv001",
-    cover: COVERS.plusTv,
     screenshots: [
       {
         src: "/screenshots/plustv/screen_1.webp",
@@ -569,7 +510,7 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
       en: "Sortify's games in the browser, for classrooms and devices without the app.",
       tr: "Uygulamanın olmadığı sınıflar ve cihazlar için Sortify oyunlarının tarayıcı sürümü.",
     },
-    category: { en: "Web · Front-End & Canvas", tr: "Web · Önyüz & Canvas" },
+    category: { en: "Web · Front-end & Canvas", tr: "Web · Önyüz & Canvas" },
     status: { en: "Active", tr: "Aktif" },
     year: { en: "Garage.ist", tr: "Garage.ist" },
     role: {
@@ -625,7 +566,7 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
       en: "A fast reflex game: sort falling objects by a rule that keeps changing.",
       tr: "Hızlı bir refleks oyunu: düşen nesneleri sürekli değişen bir kurala göre ayırın.",
     },
-    category: { en: "Mobile · iOS Game", tr: "Mobil · iOS Oyunu" },
+    category: { en: "Mobile · iOS game", tr: "Mobil · iOS oyunu" },
     status: { en: "Launched", tr: "Yayında" },
     year: { en: "Garage.ist", tr: "Garage.ist" },
     role: {
@@ -669,7 +610,6 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
       "Rewarded Ads",
     ],
     liveUrl: "https://apps.apple.com/app/id6807764876",
-    cover: COVERS.rulesort,
     screenshots: [
       {
         src: "/screenshots/rulesort/iphone_1.webp",
@@ -764,7 +704,7 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
       en: "A block puzzle with a twist: tilt the board into a diamond or spin it with a gravity wheel.",
       tr: "Farklı bir blok bulmacası: tahtayı karo biçimine döndürün ya da yerçekimi çarkıyla karıştırın.",
     },
-    category: { en: "Mobile · iOS Game", tr: "Mobil · iOS Oyunu" },
+    category: { en: "Mobile · iOS game", tr: "Mobil · iOS oyunu" },
     status: { en: "Launched", tr: "Yayında" },
     year: { en: "Garage.ist", tr: "Garage.ist" },
     role: { en: "iOS Developer", tr: "iOS Geliştirici" },
@@ -794,7 +734,6 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
     },
     tech: ["Swift", "SwiftUI", "iOS", "Game Center", "In-App Purchase", "Localization"],
     liveUrl: "https://apps.apple.com/app/id6808679766",
-    cover: COVERS.blocknest,
     screenshots: [
       {
         src: "/screenshots/blocknest/iphone_1.webp",
@@ -864,7 +803,7 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
       en: "A sports news site with scores, stats and live data feeds.",
       tr: "Skorlar, istatistikler ve canlı veri akışlarıyla spor haberleri sunan bir spor portalı.",
     },
-    category: { en: "Web · Full-Stack", tr: "Web · Full-Stack" },
+    category: { en: "Web · Full-stack", tr: "Web · Full-stack" },
     status: { en: "Active", tr: "Aktif" },
     year: { en: "Garage.ist", tr: "Garage.ist" },
     role: {
@@ -914,7 +853,7 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
       en: "The studio's home page, showing its apps and where to get them.",
       tr: "Stüdyonun uygulamalarını ve nereden indirileceklerini gösteren tanıtım sitesi.",
     },
-    category: { en: "Web · Studio Site", tr: "Web · Stüdyo Sitesi" },
+    category: { en: "Web · Studio site", tr: "Web · Stüdyo sitesi" },
     status: { en: "Live", tr: "Yayında" },
     year: { en: "Garage.ist", tr: "Garage.ist" },
     role: { en: "Developer", tr: "Geliştirici" },
@@ -944,7 +883,7 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
       en: "See the time anywhere on a live day-and-night map and find meeting times across cities.",
       tr: "Canlı gece-gündüz haritasında her yerin saatini görün, şehirler arası toplantı saati bulun.",
     },
-    category: { en: "Web · Front-End & Geo", tr: "Web · Önyüz & Geo" },
+    category: { en: "Web · Front-end & Geo", tr: "Web · Önyüz & Geo" },
     status: { en: "Launched", tr: "Yayında" },
     year: { en: "Garage.ist", tr: "Garage.ist" },
     role: { en: "Co-Lead Developer (first version)", tr: "Ortak Baş Geliştirici (ilk sürüm)" },
@@ -993,8 +932,8 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
       en: "Inventory and lab management for a school IT department: what is where, who has it, and what is running low.",
       tr: "Bir okul BT bölümü için envanter ve laboratuvar yönetimi: hangi cihaz nerede, kimde ve hangi malzeme azalıyor.",
     },
-    category: { en: "Web · Full-Stack & Systems", tr: "Web · Full-Stack & Sistemler" },
-    status: { en: "Migration in Progress", tr: "Geçiş Sürüyor" },
+    category: { en: "Web · Full-stack & Systems", tr: "Web · Full-stack & Sistemler" },
+    status: { en: "Migration in progress", tr: "Geçiş sürüyor" },
     year: { en: "2023–", tr: "2023–" },
     role: { en: "Lead Architect & Developer", tr: "Baş Mimar & Geliştirici" },
     description: {
@@ -1032,6 +971,5 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
       ],
     },
     tech: ["Node.js", "Express.js", "MongoDB", "Mongoose", "PHP", "MySQL", "QR Code", "RBAC"],
-    cover: COVERS.itrms,
   },
 };

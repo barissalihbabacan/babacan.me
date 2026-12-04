@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
+import { Doto } from "next/font/google";
 
 /**
  * Yerel olarak barındırılan (self-hosted) Inter değişken yazı tipi.
@@ -27,5 +28,17 @@ export const jetbrainsMono = localFont({
     },
   ],
   variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
+/**
+ * Nokta matris başlık yazı tipi (point cloud dilindeki görünen başlıklar).
+ * next/font/google dosyaları derleme zamanında indirip siteyle birlikte sunar;
+ * ziyaretçinin tarayıcısı Google sunucularına istek atmaz.
+ */
+export const doto = Doto({
+  subsets: ["latin", "latin-ext"],
+  weight: "variable",
+  variable: "--font-doto",
   display: "swap",
 });

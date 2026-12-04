@@ -5,6 +5,7 @@ import Footer from "@/Sections/Footer";
 import JsonLd from "@/Components/JsonLd";
 import Box from "@/Components/Box";
 import HtmlLang from "@/Components/HtmlLang";
+import SmoothScroll from "@/Components/SmoothScroll";
 
 export function generateStaticParams(): readonly { readonly lang: Locale }[] {
   return LOCALES.map((lang) => ({ lang }));
@@ -29,6 +30,7 @@ export default async function LangLayout({ children, params }: LangLayoutProps) 
       lang={currentLocale}
     >
       <HtmlLang locale={currentLocale} />
+      <SmoothScroll />
       <JsonLd lang={currentLocale} />
       <NavigationHeader currentLocale={currentLocale} />
       <Box as="main" id="main-content" tabIndex={-1} className="flex-1 outline-none">
