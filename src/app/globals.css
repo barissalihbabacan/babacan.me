@@ -9,11 +9,9 @@
  * üç genel kural kalır: odak halkası, hareketi azaltma ve kaydırma çubuğu.
  */
 @theme {
-  --bg-image-gradient: var(--bg-image-gradient-val);
   --color-scrollbar-track: var(--color-scrollbar-track-val);
   --color-scrollbar-thumb: var(--color-scrollbar-thumb-val);
   --color-card-hover-bg: var(--color-card-hover-bg-val);
-  --color-glow-primary: var(--color-glow-val);
 
   /* ── Primary ── */
   --color-primary: var(--color-primary-val);
@@ -47,8 +45,6 @@
   --spacing-vh-4: var(--spacing-vh-4-val);
   --spacing-vh-5: var(--spacing-vh-5-val);
   --spacing-vh-6: var(--spacing-vh-6-val);
-  --spacing-scroll-mouse-w: var(--spacing-scroll-mouse-w-val);
-  --spacing-scroll-mouse-h: var(--spacing-scroll-mouse-h-val);
   --container-prose: var(--container-prose-val);
 
   /* ── Tipografi ── */
@@ -58,6 +54,7 @@
   --font-body-md: var(--font-sans-val);
   --font-sans: var(--font-sans-val);
   --font-mono: var(--font-mono-val);
+  --font-dot: var(--font-dot-val);
 
   --text-display-lg: var(--text-display-lg-val);
   --text-label-mono: var(--text-label-mono-val);
@@ -65,16 +62,22 @@
   --text-body-md: var(--text-body-md-val);
   --text-label-xs: var(--text-label-xs-val);
   --text-label-sm: var(--text-label-sm-val);
-  --text-label-2xs: var(--text-label-2xs-val);
   --leading-compressed: var(--leading-compressed-val);
   --leading-display: var(--leading-display-val);
-  --tracking-cover: var(--tracking-cover-val);
 
   /* ── Animasyonlar ── */
   /* Bölüm belirme (RevealSection); zaman çizelgesi kaydırmaya bağlanır */
   --animate-reveal: fade-in-up auto linear both;
-  /* Hero'daki kaydırma göstergesi; 4 kez oynar */
-  --animate-scroll-drop: scroll-drop var(--motion-scroll-cycle-val) var(--ease-in-out-cubic-val) 4;
+
+  /* Hero kaydırma göstergesi: noktalar sırayla yanar; 3 tur sonra durur */
+  --animate-scroll-cue: scroll-cue var(--motion-scroll-cue-val) linear 3 both;
+
+  @keyframes scroll-cue {
+    /* Başı ve sonu öğenin kendi (soluk) saydamlığıdır */
+    30% {
+      opacity: 1;
+    }
+  }
 
   @keyframes fade-in-up {
     from {
@@ -84,21 +87,6 @@
     to {
       opacity: 1;
       transform: var(--transform-none-val);
-    }
-  }
-
-  @keyframes scroll-drop {
-    0% {
-      transform: translateY(0%);
-      opacity: 0;
-    }
-    30%,
-    70% {
-      opacity: 1;
-    }
-    100% {
-      transform: var(--transform-scroll-drop-end-val);
-      opacity: 0;
     }
   }
 }
@@ -119,6 +107,21 @@
       animation-iteration-count: 1 !important;
       transition-duration: var(--motion-instant-val) !important;
       scroll-behavior: auto !important;
+    }
+  }
+
+  /*
+   * Nokta matris yazılar: TwinkleDots örtüyü çizene kadar gizli, sonra noktası noktasına yazılır.
+   * JS hiç çalışmazsa birkaç saniye sonra yine de görünür.
+   */
+  [data-dot-write] [data-dot-host]:not([data-dot-ready]) {
+    visibility: hidden;
+    animation: dot-reveal-fallback 0s var(--dot-reveal-fallback-val) forwards;
+  }
+
+  @keyframes dot-reveal-fallback {
+    to {
+      visibility: visible;
     }
   }
 

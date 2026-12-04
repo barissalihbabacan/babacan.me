@@ -1,4 +1,13 @@
 <svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-  <rect width="512" height="512" rx="128" fill="#111214" />
-  <text x="50%" y="54%" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="340" fill="#C5A059" text-anchor="middle" dominant-baseline="middle">B</text>
+  <!-- Nokta matris "B": 5×7 ızgarada kare noktalar, sitenin başlık diliyle aynı -->
+  <rect width="512" height="512" fill="#000000" />
+  <g fill="#FAFAFA">
+    <rect x="126" y="74" width="44" height="44" /><rect x="178" y="74" width="44" height="44" /><rect x="230" y="74" width="44" height="44" /><rect x="282" y="74" width="44" height="44" />
+    <rect x="126" y="126" width="44" height="44" /><rect x="334" y="126" width="44" height="44" />
+    <rect x="126" y="178" width="44" height="44" /><rect x="334" y="178" width="44" height="44" />
+    <rect x="126" y="230" width="44" height="44" /><rect x="178" y="230" width="44" height="44" /><rect x="230" y="230" width="44" height="44" /><rect x="282" y="230" width="44" height="44" />
+    <rect x="126" y="282" width="44" height="44" /><rect x="334" y="282" width="44" height="44" />
+    <rect x="126" y="334" width="44" height="44" /><rect x="334" y="334" width="44" height="44" />
+    <rect x="126" y="386" width="44" height="44" /><rect x="178" y="386" width="44" height="44" /><rect x="230" y="386" width="44" height="44" /><rect x="282" y="386" width="44" height="44" />
+  </g>
 </svg>

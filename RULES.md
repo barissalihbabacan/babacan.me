@@ -99,7 +99,7 @@ Bileşen dosyaları (`.tsx`) içerisine doğrudan sabit renk kodları (hex/rgb),
   - Her sayfa için uygun Schema.org JSON-LD (`Person`, `WebSite`, `SoftwareApplication` / `CreativeWork`, `BreadcrumbList`) çıktısı statik HTML içinde yer almalıdır.
   - Paylaşım önizleme görselleri (`og:image`) bağlantı önizleme sınırlarını aşmamak için `1200×627` boyutunda ve optimize edilmiş (`~45 KB` JPEG) olmalıdır.
 - **Görsel ve Varlık Yönetimi:**
-  - Uygulama içi ekran görüntüleri ve kapak görselleri yalnızca `.webp` formatında tutulur; depoda gereksiz `.png` kopyaları veya kullanılmayan çözünürlük varyantları barındırılmaz.
+  - Uygulama içi ekran görüntüleri yalnızca `.webp` formatında tutulur; depoda gereksiz `.png` kopyaları veya kullanılmayan çözünürlük varyantları barındırılmaz.
   - İlk ekran (above-the-fold) dışındaki tüm görseller `loading="lazy"`, `decoding="async"` ve sabit en-boy oranı (`aspect-ratio`) ile yüklenerek **CLS (Cumulative Layout Shift) = 0** garanti altına alınır.
   - Diyagramlar çalışma zamanında ağır kütüphanelerle çizilmez; önceden üretilmiş optimize `.svg` dosyaları olarak sunulur.
 - **Erişilebilirlik (a11y):**

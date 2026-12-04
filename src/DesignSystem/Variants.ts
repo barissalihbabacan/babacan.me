@@ -4,15 +4,15 @@
  */
 
 export enum ButtonVariant {
-  /** Altın zemin, koyu yazı: sayfanın ana eylemi */
+  /** Beyaz zemin, siyah yazı: sayfanın ana eylemi */
   Filled = "Filled",
-  /** Altın kenarlık ve yazı */
+  /** Beyaz kenarlık ve yazı */
   Outline = "Outline",
-  /** Soluk altın kenarlık, gri yazı; üzerine gelince altına döner */
+  /** Nötr ince kenarlık, gri yazı; üzerine gelince beyaza döner */
   Subtle = "Subtle",
   /** Gri kenarlık ve yazı; ikincil eylem */
   Muted = "Muted",
-  /** Kenarlıksız altın metin bağlantısı */
+  /** Kenarlıksız beyaz metin bağlantısı */
   Text = "Text",
 }
 
@@ -23,14 +23,12 @@ export enum ButtonSize {
 }
 
 export enum TagVariant {
-  /** Proje kategorisi: kenarlıklı altın */
+  /** Proje kategorisi: nötr ince kenarlık, gri yazı */
   Category = "Category",
-  /** Proje durumu: dolgulu altın */
+  /** Proje durumu: dolgulu beyaz */
   Status = "Status",
   /** Teknoloji etiketi: gri kenarlık */
   Tech = "Tech",
-  /** Görsel üzerine yerleşen dolu rozet */
-  Solid = "Solid",
 }
 
 export enum TagSize {
@@ -51,8 +49,10 @@ export enum HeadingVariant {
   Subtitle = "Subtitle",
   /** Akışkan boyutlu bölüm başlığı (boyut style ile gelir) */
   Display = "Display",
-  /** Mono, büyük harf, geniş aralıklı üst başlık; renk ve boyut className ile */
+  /** Mono, cümle düzeninde üst başlık; renk ve boyut className ile */
   Eyebrow = "Eyebrow",
+  /** Nokta matris (Doto) görünen başlık: Hero adı ve bölüm başlıkları; boyut style ile gelir */
+  Scan = "Scan",
 }
 
 /** Metin tipografisi; HeadingVariant ile aynı kural geçerlidir. */
@@ -61,8 +61,8 @@ export enum TextVariant {
   Body = "Body",
   /** Büyük giriş metni */
   Lead = "Lead",
-  /** Mono, büyük harf, geniş aralıklı etiket; renk ve boyut className ile */
+  /** Mono, cümle düzeninde etiket; renk ve boyut className ile */
   Label = "Label",
-  /** Altın kenarlıklı mono rozet */
+  /** Nötr ince kenarlıklı mono teknoloji rozeti */
   Badge = "Badge",
 }

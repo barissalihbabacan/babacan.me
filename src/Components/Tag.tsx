@@ -19,34 +19,23 @@ interface TagPalette {
   readonly background: string;
   readonly foreground: string;
   readonly border: string;
-  /** Teknoloji etiketleri büyük harfe çevrilmez */
-  readonly uppercase: boolean;
 }
 
 const PALETTES: Readonly<Record<TagVariant, TagPalette>> = {
   [TagVariant.Category]: {
     background: TranslucentColors.Transparent,
-    foreground: Colors.Primary,
-    border: withOpacity(Colors.Primary, Opacity.Soft),
-    uppercase: true,
+    foreground: Colors.OnSurfaceVariant,
+    border: withOpacity(Colors.OnSurface, Opacity.Subtle),
   },
   [TagVariant.Status]: {
     background: withOpacity(Colors.Primary, Opacity.Soft),
     foreground: Colors.Primary,
     border: withOpacity(Colors.Primary, Opacity.Medium),
-    uppercase: true,
   },
   [TagVariant.Tech]: {
     background: TranslucentColors.Transparent,
     foreground: withOpacity(Colors.OnSurfaceVariant, Opacity.High),
-    border: withOpacity(Colors.SurfaceContainerHighest, Opacity.Strong),
-    uppercase: false,
-  },
-  [TagVariant.Solid]: {
-    background: Colors.Primary,
-    foreground: Colors.Surface,
-    border: Colors.Primary,
-    uppercase: true,
+    border: withOpacity(Colors.OnSurface, Opacity.Subtle),
   },
 };
 
@@ -90,12 +79,12 @@ export default function Tag({ children, variant = TagVariant.Category, size = Ta
     "--tag-radius": CornerRoundness.None,
     "--tag-font": FontFamily.Mono,
     "--tag-fs": FontSize.LabelExtraSmall,
-    letterSpacing: palette.uppercase ? LetterSpacing.WideMono : LetterSpacing.Normal,
-    textTransform: palette.uppercase ? "uppercase" : "none",
+    letterSpacing: LetterSpacing.Normal,
   };
   return (
     <span className={`${BASE_CLASS} ${className}`.trim()} style={style}>
-      {children}
+      {/* Tek sarmalayıcı: inline-flex, LatinText parçaları arasındaki boşlukları yutmasın */}
+      <span>{children}</span>
     </span>
   );
 }

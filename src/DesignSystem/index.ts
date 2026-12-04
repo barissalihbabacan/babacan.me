@@ -10,5 +10,6 @@ export * from "./Typography";
 export * from "./Elevation";
 export * from "./Motion";
 export * from "./Opacity";
+export * from "./Texture";
 export * from "./Variants";
 export * from "./DesignTokens";

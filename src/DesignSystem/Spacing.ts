@@ -29,9 +29,13 @@ export enum Spacing {
   ViewportFive = "5vh",
   ViewportSix = "6vh",
   MarginDesktopFluid = "clamp(1rem, 3vw, 2.5rem)",
-  /** Hero kaydırma göstergesinin fare çerçevesi; içindeki noktayla birlikte kök boyutla büyür (16px kökte 18×28px) */
-  ScrollMouseWidth = "1.125rem",
-  ScrollMouseHeight = "1.75rem",
+  /**
+   * Katkı takviminde bir hafta sütununun en dar hali (16px kökte 16px; noktası 12px). Geniş ekranda
+   * sütunlar kartı dolduracak kadar büyür; dar ekranda bu genişlikte kalır ve takvim yatay kayar.
+   */
+  CalendarColumn = "1rem",
+  /** Menüdeki CV bağlantısı: en uzun etiket ("Download CV") + ikon; dil değişince yan bağlantı kaymaz */
+  NavCvLink = "14ch",
 }
 
 /**
@@ -56,21 +60,4 @@ export enum Breakpoints {
   Desktop = "1024px",
   Wide = "1280px",
   UltraWide = "1530px",
-}
-
-/** Sabit en-boy oranları (kayma engelleme). */
-export enum AspectRatio {
-  BookCover = "3 / 4",
-}
-
-/** Noktalı doku deseni (kitap kapağı). */
-export enum DotPattern {
-  TileSize = "20px 20px",
-  Opacity = "0.04",
-}
-
-/** Bölüm arkasındaki dev numaranın (GhostNumber) kenarlardan taşma payı */
-export enum GhostNumberOffset {
-  Top = "-5%",
-  Right = "-2%",
 }

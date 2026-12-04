@@ -41,7 +41,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     pathFor: (l) => `/${projectsSegment(l)}/${slug}`,
     title: `${title} | Barış Salih Babacan`,
     description: summary,
-    image: project.cover?.webp,
   });
 }
 

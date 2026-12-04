@@ -48,7 +48,7 @@ const PALETTES: Readonly<Record<ButtonVariant, ButtonPalette>> = {
   [ButtonVariant.Subtle]: {
     background: TranslucentColors.Transparent,
     foreground: withOpacity(Colors.OnSurfaceVariant, Opacity.High),
-    border: withOpacity(Colors.Primary, Opacity.Soft),
+    border: withOpacity(Colors.OnSurface, Opacity.Subtle),
     hoverBackground: TranslucentColors.Transparent,
     hoverForeground: Colors.Primary,
     hoverBorder: withOpacity(Colors.Primary, Opacity.Half),
@@ -101,16 +101,16 @@ function buttonStyle(variant: ButtonVariant, size: ButtonSize): TokenStyle {
     "--btn-fs": metrics.fontSize,
     "--btn-radius": CornerRoundness.Small,
     "--btn-font": FontFamily.Mono,
-    "--btn-tracking": LetterSpacing.WideMono,
+    "--btn-tracking": LetterSpacing.MonoLabel,
     "--btn-min-h": Spacing.MinTapTarget,
-    "--btn-duration": MotionDuration.Standard,
-    "--btn-ease": MotionEasing.Standard,
+    "--btn-duration": MotionDuration.Fast,
+    "--btn-ease": MotionEasing.OutExpo,
   };
 }
 
 // Sınıflar sabit metindir; değerler yukarıdaki enumlardan CSS değişkeni olarak gelir
 const BASE_CLASS =
-  "inline-flex items-center justify-center uppercase cursor-pointer border " +
+  "inline-flex items-center justify-center cursor-pointer border " +
   "min-h-(--btn-min-h) px-(--btn-px) py-(--btn-py) gap-(--btn-gap) rounded-(--btn-radius) " +
   "font-(family-name:--btn-font) text-(length:--btn-fs) tracking-(--btn-tracking) " +
   "bg-(--btn-bg) text-(--btn-fg) border-(--btn-border) " +

@@ -4,8 +4,8 @@ import { TextVariant } from "@/DesignSystem";
 const VARIANT_CLASS: Readonly<Record<TextVariant, string>> = {
   [TextVariant.Body]: "font-body-md text-on-surface-variant text-sm leading-relaxed",
   [TextVariant.Lead]: "font-body-lg text-on-surface-variant text-lg leading-relaxed",
-  [TextVariant.Label]: "font-label-mono uppercase tracking-widest",
-  [TextVariant.Badge]: "font-label-mono text-label-xs text-primary border border-primary/20 px-2 py-0.5 uppercase",
+  [TextVariant.Label]: "font-label-mono",
+  [TextVariant.Badge]: "font-label-mono text-label-xs text-on-surface-variant border border-on-surface/10 px-2 py-0.5",
 };
 
 /** Text'in çizebileceği satır içi ve paragraf etiketleri */

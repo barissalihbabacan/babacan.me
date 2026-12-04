@@ -11,7 +11,6 @@ import Icon from "@/Components/Icon";
 import PlainButton from "@/Components/PlainButton";
 import Text from "@/Components/Text";
 import TextLink from "@/Components/TextLink";
-import ProjectCover from "@/Components/ProjectCover";
 import LatinText from "@/Components/LatinText";
 import Tag from "@/Components/Tag";
 import { HeadingVariant, TagSize, TagVariant, TextVariant } from "@/DesignSystem";
@@ -20,11 +19,11 @@ export const FILTERS = ["all", "shipped", "garage", "p2p", "web", "hardware"] as
 export type FilterCategory = (typeof FILTERS)[number];
 
 export const FILTER_LABELS: Record<FilterCategory, { en: string; tr: string }> = {
-  all: { en: "All Projects", tr: "Tüm Projeler" },
+  all: { en: "All projects", tr: "Tüm projeler" },
   shipped: { en: "Shipped", tr: "Yayınlananlar" },
   garage: { en: "Garage.ist", tr: "Garage.ist" },
-  p2p: { en: "Rust & Local-First", tr: "Rust & Yerel-Öncelikli" },
-  web: { en: "Commercial & Web", tr: "Kurumsal & Web" },
+  p2p: { en: "Rust & local-first", tr: "Rust & yerel-öncelikli" },
+  web: { en: "Commercial & web", tr: "Kurumsal & web" },
   hardware: { en: "Hardware / IoT", tr: "Donanım & IoT" },
 };
 
@@ -67,13 +66,7 @@ function ProjectsDirectoryContent({ currentLocale }: ProjectsDirectoryViewProps)
     return true;
   });
 
-  const displayKeys = [...filteredKeys].sort((a, b) => {
-    const aCover = Boolean(PROJECT_DATA[a]?.cover);
-    const bCover = Boolean(PROJECT_DATA[b]?.cover);
-    if (aCover && !bCover) return -1;
-    if (!aCover && bCover) return 1;
-    return 0;
-  });
+  const displayKeys = filteredKeys;
 
   return (
     <Box className="pt-24 pb-20 max-w-container-max mx-auto px-margin-desktop min-h-screen">
@@ -81,21 +74,21 @@ function ProjectsDirectoryContent({ currentLocale }: ProjectsDirectoryViewProps)
       <Box
         as="nav"
         aria-label={nav.breadcrumb[currentLocale]}
-        className="mb-8 font-label-mono text-xs text-on-surface-variant/70 uppercase tracking-widest flex items-center gap-2"
+        className="mb-8 font-label-mono text-xs text-on-surface-variant/70 flex items-center gap-2"
       >
         <TextLink href={`/${currentLocale}`} className="hover:text-primary transition-colors">
-          {isTr ? "Ana Sayfa" : "Home"}
+          {isTr ? "Ana sayfa" : "Home"}
         </TextLink>
         <Text as="span" aria-hidden="true">/</Text>
         <Text as="span" className="text-primary">{isTr ? "Projeler" : "Projects"}</Text>
       </Box>
 
       {/* Başlık ve Editoryal Özet */}
-      <Box as="header" className="border-b border-primary/30 pb-10 mb-8">
+      <Box as="header" className="border-b border-dotted border-on-surface/25 pb-10 mb-8">
         <Heading level={1} variant={HeadingVariant.PageTitle} className="mb-4">
           {isTr
-            ? "Mühendislik Projeleri ve Sistemler Kataloğu"
-            : "Engineering Projects & Systems Catalog"}
+            ? "Mühendislik projeleri ve sistemler kataloğu"
+            : "Engineering projects & systems catalog"}
         </Heading>
         <Text variant={TextVariant.Lead} className="max-w-3xl">
           {isTr
@@ -105,14 +98,14 @@ function ProjectsDirectoryContent({ currentLocale }: ProjectsDirectoryViewProps)
       </Box>
 
       {/* Kategori Filtre Butonları */}
-      <Box className="flex flex-wrap gap-3 mb-10 border-b border-primary/20 pb-4">
+      <Box className="flex flex-wrap gap-3 mb-10 border-b border-dotted border-on-surface/25 pb-4">
         {(
           [
-            { id: "all", label: isTr ? "Tüm Projeler" : "All Projects" },
+            { id: "all", label: isTr ? "Tüm projeler" : "All projects" },
             { id: "shipped", label: isTr ? "Yayınlananlar" : "Shipped" },
             { id: "garage", label: "Garage.ist" },
-            { id: "p2p", label: isTr ? "Rust & Yerel-Öncelikli" : "Rust & Local-First" },
-            { id: "web", label: isTr ? "Kurumsal & Web" : "Commercial & Web" },
+            { id: "p2p", label: isTr ? "Rust & yerel-öncelikli" : "Rust & local-first" },
+            { id: "web", label: isTr ? "Kurumsal & web" : "Commercial & web" },
             { id: "hardware", label: isTr ? "Donanım & IoT" : "Hardware / IoT" },
           ] as const
         ).map((tab) => (
@@ -128,10 +121,10 @@ function ProjectsDirectoryContent({ currentLocale }: ProjectsDirectoryViewProps)
                   : `${window.location.pathname}?filter=${next}`;
               window.history.replaceState(window.history.state, "", url);
             }}
-            className={`font-label-mono text-xs uppercase tracking-widest px-4 py-2 border transition-all cursor-pointer ${
+            className={`font-label-mono text-xs px-4 py-2 border transition-colors cursor-pointer ${
               filter === tab.id
-                ? "border-primary text-primary bg-primary/10 font-bold"
-                : "border-primary/20 text-on-surface-variant hover:border-primary/50 hover:text-on-surface"
+                ? "border-primary text-primary bg-primary/10"
+                : "border-on-surface/10 text-on-surface-variant hover:border-primary/50 hover:text-on-surface"
             }`}
           >
             {tab.label}
@@ -159,15 +152,9 @@ function ProjectsDirectoryContent({ currentLocale }: ProjectsDirectoryViewProps)
             <Box
               as="article"
               key={slug}
-              className="border border-primary/20 p-8 bg-surface-container/10 hover:border-primary/50 transition-all group flex flex-col justify-between"
+              className="border border-on-surface/10 p-8 bg-surface-container/10 hover:border-primary/50 transition-colors group flex flex-col justify-between"
             >
               <Box>
-                {p.cover && (
-                  <ProjectCover
-                    cover={p.cover}
-                    className="mb-6 border border-primary/10 group-hover:border-primary/30 transition-colors"
-                  />
-                )}
                 <Box className="flex items-center justify-between mb-4">
                   <Tag variant={TagVariant.Category} size={TagSize.Medium}>
                     <LatinText text={category} />
@@ -190,11 +177,7 @@ function ProjectsDirectoryContent({ currentLocale }: ProjectsDirectoryViewProps)
 
                 <Box className="flex flex-wrap gap-2 mb-6">
                   {p.tech.map((tItem) => (
-                    <Text
-                      as="span"
-                      key={tItem}
-                      className="font-label-mono text-label-xs border border-outline-variant/50 px-2 py-0.5 text-on-surface-variant/80"
-                    >
+                    <Text as="span" key={tItem} variant={TextVariant.Badge}>
                       {tItem}
                     </Text>
                   ))}
@@ -205,9 +188,9 @@ function ProjectsDirectoryContent({ currentLocale }: ProjectsDirectoryViewProps)
                 href={`/${currentLocale}/${isTr ? "projeler" : "projects"}/${slug}${
                   filter !== "all" ? `?filter=${filter}` : ""
                 }`}
-                className="font-label-mono text-xs text-primary uppercase tracking-widest flex items-center gap-2 py-2 group-hover:translate-x-1 transition-transform w-fit cursor-pointer"
+                className="font-label-mono text-xs text-primary flex items-center gap-2 py-2 w-fit cursor-pointer"
               >
-                <Text as="span">{isTr ? "Projeyi İncele" : "View Project"}</Text>
+                <Text as="span">{isTr ? "Projeyi incele" : "View project"}</Text>
                 <Icon name="arrow_forward" className="w-3.5 h-3.5" />
               </TextLink>
             </Box>
