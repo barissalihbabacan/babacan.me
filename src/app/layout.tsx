@@ -16,7 +16,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  ...siteMetadata({ title: UI_DICTIONARY.seo.title.en, description: UI_DICTIONARY.seo.description.en }),
+  ...siteMetadata({
+    title: UI_DICTIONARY.seo.title.en,
+    description: UI_DICTIONARY.seo.description.en,
+    shareDescription: UI_DICTIONARY.seo.shareDescription.en,
+  }),
   authors: [{ name: SITE_NAME }],
   manifest: "/manifest.webmanifest",
   icons: {

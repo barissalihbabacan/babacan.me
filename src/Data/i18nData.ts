@@ -36,7 +36,12 @@ export const i18nData = {
     },
     description: {
       en: "Barış Salih Babacan | Systems Engineer and CTO in Istanbul. Local-first infrastructure in Rust, network protocol reverse engineering, and native mobile apps.",
-      tr: "Barış Salih Babacan | İstanbul merkezli Sistem Yazılımı Geliştiricisi & CTO. Rust ile yerel-öncelikli altyapı, ağ protokolü tersine mühendisliği ve native mobil uygulamalar.",
+      tr: "İstanbul merkezli Sistem Yazılımı Geliştiricisi & CTO. Rust ile yerel-öncelikli altyapı, ağ protokolü tersine mühendisliği ve native mobil uygulamalar.",
+    },
+    /** Paylaşım kartları (og/twitter) için kısa açıklama; önizlemeler ~125 karakterden sonrasını keser */
+    shareDescription: {
+      en: "Systems engineer and CTO in Istanbul: local-first Rust infrastructure, protocol reverse engineering and native apps.",
+      tr: "Rust ile yerel-öncelikli altyapı, ağ protokolü tersine mühendisliği ve native uygulamalar geliştiren İstanbul merkezli CTO.",
     },
   },
   hero: {

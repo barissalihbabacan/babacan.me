@@ -19,21 +19,23 @@ interface PageMetadataInput {
   readonly pathFor: (lang: Locale) => string;
   readonly title: string;
   readonly description: string;
+  /** Paylaşım kartları için kısa açıklama (≤125 karakter); verilmezse `description` kullanılır */
+  readonly shareDescription?: string;
 }
 
 /**
  * Bir sayfanın canonical, hreflang, Open Graph ve Twitter etiketlerini tek yerden kurar.
  * Eski Vite sitesindeki head etiketleriyle aynı alanları üretir.
  */
-export function pageMetadata({ lang, pathFor, title, description }: PageMetadataInput): Metadata {
+export function pageMetadata({ lang, pathFor, title, description, shareDescription = description }: PageMetadataInput): Metadata {
   const url = localizedUrl(lang, pathFor);
 
   return {
     title,
     description,
     alternates: { canonical: url, languages: hreflangLanguages(pathFor) },
-    openGraph: { type: "website", siteName: SITE_NAME, url, title, description, images: [OG_IMAGE], locale: OG_LOCALE[lang] },
-    twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE] },
+    openGraph: { type: "website", siteName: SITE_NAME, url, title, description: shareDescription, images: [OG_IMAGE], locale: OG_LOCALE[lang] },
+    twitter: { card: "summary_large_image", title, description: shareDescription, images: [OG_IMAGE] },
   };
 }
 
@@ -52,6 +54,7 @@ export function hreflangLanguages(pathFor: (lang: Locale) => string): Record<str
 interface SiteMetadataInput {
   readonly title: string;
   readonly description: string;
+  readonly shareDescription: string;
 }
 
 /**
@@ -59,7 +62,7 @@ interface SiteMetadataInput {
  * Paylaşım botları JS çalıştırmadığı için babacan.me kök adresi paylaşıldığında kart bu etiketlerden oluşur.
  * Metin, x-default olan İngilizce sürümdür.
  */
-export function siteMetadata({ title, description }: SiteMetadataInput): Metadata {
+export function siteMetadata({ title, description, shareDescription }: SiteMetadataInput): Metadata {
   return {
     title,
     description,
@@ -68,11 +71,11 @@ export function siteMetadata({ title, description }: SiteMetadataInput): Metadat
       siteName: SITE_NAME,
       url: SITE_URL,
       title,
-      description,
+      description: shareDescription,
       images: [OG_IMAGE],
       locale: OG_LOCALE.en,
       alternateLocale: [OG_LOCALE.tr],
     },
-    twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE] },
+    twitter: { card: "summary_large_image", title, description: shareDescription, images: [OG_IMAGE] },
   };
 }
