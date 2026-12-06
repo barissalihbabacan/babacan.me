@@ -1,4 +1,7 @@
+"use client";
+
 import { Fragment } from "react";
+import { usePathname } from "next/navigation";
 import Box from "@/Components/Box";
 import Text from "@/Components/Text";
 import TextLink from "@/Components/TextLink";
@@ -17,10 +20,12 @@ const LINK_CLASS =
 export default function Footer({ currentLocale }: FooterProps) {
   const isTr = currentLocale === "tr";
   const { nav } = UI_DICTIONARY;
+  // Ana sayfada İletişim bölümü footer'ın hemen üstündedir; oraya giden bağlantı yalnızca diğer sayfalarda gösterilir
+  const isHome = (usePathname() || `/${currentLocale}`) === `/${currentLocale}`;
   const links = [
     { href: `/${currentLocale}/${isTr ? "projeler" : "projects"}`, label: nav.projects[currentLocale] },
     { href: `/cv/Baris_Salih_Babacan_CV_${isTr ? "TR" : "EN"}.pdf`, label: "CV", download: true },
-    { href: `/${currentLocale}#contact`, label: nav.contact[currentLocale] },
+    ...(isHome ? [] : [{ href: `/${currentLocale}#contact`, label: nav.contact[currentLocale] }]),
   ];
 
   return (
