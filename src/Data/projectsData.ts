@@ -32,19 +32,18 @@ export interface ProjectScreenshot {
   fullSrc?: string;
   alt: LocalizedText;
   caption?: LocalizedText;
+  /** Görüntünün çekildiği ekran; verilmezse dikey telefon ekranıdır. Web sitelerinin görüntüleri "desktop"tır. */
+  device?: "desktop";
 }
 
-/** 1200x627 kapak: `webp`/`webp2x` sayfada (srcset); `og` paylasim onizlemesi icin
- * src/public/og/ altindaki ~45 KB JPEG (2400px PNG, WhatsApp gibi istemcilerin sinirini asiyordu). */
-
-/** liveUrl dugmesinin metni: magaza linkleri magaza adiyla gosterilir. */
+/** liveUrl düğmesinin metni: mağaza bağlantıları mağaza adıyla gösterilir (cümle düzeninde). */
 export function liveLinkLabel(url: string, lang: "en" | "tr"): string {
   const host = new URL(url).hostname;
   if (host === "play.google.com")
-    return lang === "tr" ? "Google Play'de Gör" : "View on Google Play";
+    return lang === "tr" ? "Google Play'de gör" : "View on Google Play";
   if (host === "apps.apple.com")
-    return lang === "tr" ? "App Store'da Gör" : "View on the App Store";
-  return lang === "tr" ? "Canlı Siteyi Gör" : "Visit Live";
+    return lang === "tr" ? "App Store'da gör" : "View on the App Store";
+  return lang === "tr" ? "Siteyi ziyaret et" : "Visit the site";
 }
 
 export type ProjectKey =
@@ -205,7 +204,7 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
     },
     category: { en: "Web · Full-stack", tr: "Web · Full-stack" },
     status: { en: "Active", tr: "Aktif" },
-    year: { en: "Garage.ist", tr: "Garage.ist" },
+    year: { en: "garage.ist", tr: "garage.ist" },
     role: {
       en: "Web Foundation & Firebase Infrastructure, Maintenance & Moderation",
       tr: "Web Proje Temeli & Firebase Altyapısı, Bakımı ve Moderasyonu",
@@ -248,6 +247,13 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
     },
     tech: ["Next.js", "Firebase", "Playwright Stealth", "Firestore", "TypeScript", "XML Parser"],
     liveUrl: "https://gayrimenkuldunyasi.com",
+    screenshots: [
+      {
+        src: "/screenshots/gayrimenkuldunyasi/site.webp",
+        alt: { en: "Gayrimenkul Dünyası home page: market, investment and regulation news", tr: "Gayrimenkul Dünyası ana sayfası: piyasa, yatırım ve mevzuat haberleri" },
+        device: "desktop",
+      },
+    ],
   },
   sortify: {
     shipped: true,
@@ -258,7 +264,7 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
     },
     category: { en: "Mobile · iOS & Systems", tr: "Mobil · iOS & Sistemler" },
     status: { en: "Active", tr: "Aktif" },
-    year: { en: "Garage.ist", tr: "Garage.ist" },
+    year: { en: "garage.ist", tr: "garage.ist" },
     role: {
       en: "CTO · Lead Developer",
       tr: "CTO · Baş Geliştirici",
@@ -353,14 +359,14 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
     },
     category: { en: "Mobile · Android & Protocols", tr: "Mobil · Android & Protokoller" },
     status: { en: "Launched", tr: "Yayında" },
-    year: { en: "Garage.ist", tr: "Garage.ist" },
+    year: { en: "garage.ist", tr: "garage.ist" },
     role: {
       en: "Co-developer · Philips integration",
       tr: "Ortak geliştirici · Philips entegrasyonu",
     },
     description: {
-      en: "+TV is an Android remote, cast and screen-mirroring app for smart TVs, with 10K+ downloads on Google Play. I built it with a fellow developer at Garage.ist. Samsung and LG came with SDKs; Philips had none, so I reverse-engineered its undocumented JointSpace API and wrote that integration myself.",
-      tr: "+TV, akıllı TV'ler için kumanda, yansıtma ve ekran paylaşımı sunan, Google Play'de 10 binden fazla indirilen bir Android uygulamasıdır. Garage.ist'te bir geliştirici arkadaşımla birlikte geliştirdik. Samsung ve LG için SDK vardı; Philips için yoktu. Bu yüzden Philips'in belgelenmemiş JointSpace API'sini tersine mühendislikle çözdüm ve entegrasyonu tek başıma yazdım.",
+      en: "+TV is an Android remote, cast and screen-mirroring app for smart TVs, with 10K+ downloads on Google Play. I built it with a fellow developer at garage.ist. Samsung and LG came with SDKs; Philips had none, so I reverse-engineered its undocumented JointSpace API and wrote that integration myself.",
+      tr: "+TV, akıllı TV'ler için kumanda, yansıtma ve ekran paylaşımı sunan, Google Play'de 10 binden fazla indirilen bir Android uygulamasıdır. garage.ist'te bir geliştirici arkadaşımla birlikte geliştirdik. Samsung ve LG için SDK vardı; Philips için yoktu. Bu yüzden Philips'in belgelenmemiş JointSpace API'sini tersine mühendislikle çözdüm ve entegrasyonu tek başıma yazdım.",
     },
     executiveSummary: {
       en: "Getting a Philips TV to respond took two to five days. Mapping every endpoint took about three weeks. What documentation existed sat on old, half-abandoned pages, so most of the API came out of Philips' own remote app: its logs, read with CatLog, and the traffic it sent to the TV's IP address, captured with Wireshark. Everything was then confirmed by trial and error against a real set.",
@@ -483,7 +489,7 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
     },
     category: { en: "Web · Front-end & Canvas", tr: "Web · Önyüz & Canvas" },
     status: { en: "Active", tr: "Aktif" },
-    year: { en: "Garage.ist", tr: "Garage.ist" },
+    year: { en: "garage.ist", tr: "garage.ist" },
     role: {
       en: "Web Foundation & Firebase Infrastructure, Maintenance & Moderation",
       tr: "Web Proje Temeli & Firebase Altyapısı, Bakımı ve Moderasyonu",
@@ -528,6 +534,13 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
     },
     tech: ["React 19", "TypeScript", "Vite", "HTML5 Canvas", "Firebase", "Tailwind CSS"],
     liveUrl: "https://play.sortify.com",
+    screenshots: [
+      {
+        src: "/screenshots/playsortify/site.webp",
+        alt: { en: "Sortify Web sign-in screen: email, Google and kid account sign-in", tr: "Sortify Web giriş ekranı: e-posta, Google ve çocuk hesabıyla giriş" },
+        device: "desktop",
+      },
+    ],
   },
   // Magaza bilgilerinden (App Store, Ekim 2026); ayni yayinci hesabinda Sortify ile birlikte.
   rulesort: {
@@ -539,7 +552,7 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
     },
     category: { en: "Mobile · iOS game", tr: "Mobil · iOS oyunu" },
     status: { en: "Launched", tr: "Yayında" },
-    year: { en: "Garage.ist", tr: "Garage.ist" },
+    year: { en: "garage.ist", tr: "garage.ist" },
     role: {
       en: "iOS Foundation, Firebase Infrastructure & AdMob Integration",
       tr: "iOS Proje Temeli, Firebase Altyapısı & AdMob Entegrasyonu",
@@ -677,7 +690,7 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
     },
     category: { en: "Mobile · iOS game", tr: "Mobil · iOS oyunu" },
     status: { en: "Launched", tr: "Yayında" },
-    year: { en: "Garage.ist", tr: "Garage.ist" },
+    year: { en: "garage.ist", tr: "garage.ist" },
     role: { en: "iOS Developer", tr: "iOS Geliştirici" },
     description: {
       en: "Block Nest is a native block-fitting puzzle game for iPhone and iPad, written in Swift and SwiftUI. Played on an 8×8 grid, it introduces three unique gameplay twists: Karo Mode tilts the board 45° into a diamond, the Gravity Wheel reshuffles the board dynamically, and custom diagonal pieces challenge spatial reasoning.",
@@ -776,14 +789,14 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
     },
     category: { en: "Web · Full-stack", tr: "Web · Full-stack" },
     status: { en: "Active", tr: "Aktif" },
-    year: { en: "Garage.ist", tr: "Garage.ist" },
+    year: { en: "garage.ist", tr: "garage.ist" },
     role: {
       en: "Web Foundation, Firebase Infrastructure & Sports API Integration",
       tr: "Web Proje Temeli, Firebase Altyapısı & Spor API Entegrasyonu",
     },
     description: {
-      en: "Spor Sayfası is a sports news and live scores portal developed under Garage.ist using Next.js App Router and TypeScript. Sharing the same architectural foundation as Gayrimenkul Dünyası, I established the web project scaffolding and Firebase infrastructure, while additionally implementing external sports data and scores REST API integrations with database persistence and ongoing system maintenance.",
-      tr: "Spor Sayfası; Garage.ist bünyesinde Next.js App Router ve TypeScript ile geliştirilen bir spor haber ve canlı skor portalıdır. Gayrimenkul Dünyası ile aynı mimari temeli paylaşır: Web proje temelinin kurulması, Firebase altyapı bağlantısı, korunması ve sürekliliği tarafımdan üstlenilmiş; bunlara ek olarak dış spor haberleri ve skorları çeken REST API entegrasyonu ile veritabanı kayıt süreçleri yapılandırılmıştır.",
+      en: "Spor Sayfası is a sports news and live scores portal developed under garage.ist using Next.js App Router and TypeScript. Sharing the same architectural foundation as Gayrimenkul Dünyası, I established the web project scaffolding and Firebase infrastructure, while additionally implementing external sports data and scores REST API integrations with database persistence and ongoing system maintenance.",
+      tr: "Spor Sayfası; garage.ist bünyesinde Next.js App Router ve TypeScript ile geliştirilen bir spor haber ve canlı skor portalıdır. Gayrimenkul Dünyası ile aynı mimari temeli paylaşır: Web proje temelinin kurulması, Firebase altyapı bağlantısı, korunması ve sürekliliği tarafımdan üstlenilmiş; bunlara ek olarak dış spor haberleri ve skorları çeken REST API entegrasyonu ile veritabanı kayıt süreçleri yapılandırılmıştır.",
     },
     executiveSummary: {
       en: "Sharing architectural patterns with Gayrimenkul Dünyası, the platform is built on Next.js App Router and Firebase. In addition to setting up the project baseline and Firebase Hosting/Firestore pipeline, I integrated third-party sports news and scores APIs, resolved synchronization issues, and ensured reliable database persistence and system moderation.",
@@ -817,35 +830,49 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
     },
     tech: ["Next.js", "Firebase", "TypeScript", "REST API", "Firestore"],
     liveUrl: "https://sporsayfasi.com",
+    screenshots: [
+      {
+        src: "/screenshots/sporsayfasi/site.webp",
+        alt: { en: "Spor Sayfası home page: top stories and live scores", tr: "Spor Sayfası ana sayfası: manşet haberler ve canlı skorlar" },
+        device: "desktop",
+      },
+    ],
   },
   garageist: {
-    title: { en: "Garage.ist Website", tr: "Garage.ist Web Sitesi" },
+    title: { en: "garage.ist Website", tr: "garage.ist Web Sitesi" },
     summary: {
       en: "The studio's home page, showing its apps and where to get them.",
       tr: "Stüdyonun uygulamalarını ve nereden indirileceklerini gösteren tanıtım sitesi.",
     },
     category: { en: "Web · Studio site", tr: "Web · Stüdyo sitesi" },
     status: { en: "Live", tr: "Yayında" },
-    year: { en: "Garage.ist", tr: "Garage.ist" },
+    year: { en: "garage.ist", tr: "garage.ist" },
     role: { en: "Developer", tr: "Geliştirici" },
     description: {
-      en: "The public website of Garage.ist, the product studio behind Sortify, +TV, World Clock, Gayrimenkul Dünyası and Spor Sayfası. A hand-written static site in HTML, CSS and vanilla JavaScript that presents the studio's active and earlier projects with links to each product, served from Firebase Hosting.",
-      tr: "Sortify, +TV, World Clock, Gayrimenkul Dünyası ve Spor Sayfası'nın arkasındaki ürün stüdyosu Garage.ist'in web sitesi. Stüdyonun güncel ve önceki projelerini, her ürüne giden linklerle tanıtan; HTML, CSS ve sade JavaScript ile elle yazılmış, Firebase Hosting üzerinden sunulan statik bir site.",
+      en: "The public website of garage.ist, the product studio behind Sortify, +TV, World Clock, Gayrimenkul Dünyası and Spor Sayfası. A hand-written static site in HTML, CSS and vanilla JavaScript that presents the studio's active and earlier projects with links to each product, served from Firebase Hosting.",
+      tr: "Sortify, +TV, World Clock, Gayrimenkul Dünyası ve Spor Sayfası'nın arkasındaki ürün stüdyosu garage.ist'in web sitesi. Stüdyonun güncel ve önceki projelerini, her ürüne giden linklerle tanıtan; HTML, CSS ve sade JavaScript ile elle yazılmış, Firebase Hosting üzerinden sunulan statik bir site.",
     },
     highlights: {
       en: [
         "Hand-written static site with no framework or build step: HTML, CSS and vanilla JavaScript.",
-        "Project showcase linking to each Garage.ist product, including the +TV Google Play listing.",
+        "Project showcase linking to each garage.ist product, including the +TV Google Play listing.",
         "Firebase Hosting with clean URLs, plus robots.txt and a sitemap for search engines.",
       ],
       tr: [
         "Çatı ya da derleme adımı olmadan elle yazılmış statik site: HTML, CSS ve sade JavaScript.",
-        "Her Garage.ist ürününe, +TV için Google Play sayfasına bağlanan proje vitrini.",
+        "Her garage.ist ürününe, +TV için Google Play sayfasına bağlanan proje vitrini.",
         "Temiz URL'lerle Firebase Hosting; arama motorları için robots.txt ve site haritası.",
       ],
     },
     tech: ["HTML", "CSS", "JavaScript", "Firebase Hosting"],
     liveUrl: "https://garage.ist",
+    screenshots: [
+      {
+        src: "/screenshots/garageist/site.webp",
+        alt: { en: "garage.ist website: the list of apps and sites the studio builds", tr: "garage.ist sitesi: stüdyonun geliştirdiği uygulama ve sitelerin listesi" },
+        device: "desktop",
+      },
+    ],
   },
   worldclock: {
     shipped: true,
@@ -856,11 +883,11 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
     },
     category: { en: "Web · Front-end & Geo", tr: "Web · Önyüz & Geo" },
     status: { en: "Launched", tr: "Yayında" },
-    year: { en: "Garage.ist", tr: "Garage.ist" },
+    year: { en: "garage.ist", tr: "garage.ist" },
     role: { en: "Co-Lead Developer (first version)", tr: "Ortak Baş Geliştirici (ilk sürüm)" },
     description: {
-      en: "World Clock is an interactive timezone, geographic visualization, and SEO-driven city directory application developed under Garage.ist using React 18, Vite, and D3.js. It pairs a D3 projection rendering engine with an SSG/Prerender pipeline, solar terminator calculations, and multi-city meeting planner tools. I co-led the first version; another developer at the startup has carried it on since.",
-      tr: "World Clock; Garage.ist bünyesinde React 18, Vite ve D3.js ile geliştirilen etkileşimli zaman dilimi, coğrafi görselleştirme ve SEO odaklı şehir rehberi uygulamasıdır. D3 tabanlı projeksiyon altyapısını SSG/Prerender motoru, güneş terminatörü hesaplamaları ve çoklu şehir toplantı planlama araçlarıyla birleştirir. İlk sürümün ortak baş geliştiricisiydim; sonrasında girişimden başka bir geliştirici projeyi sürdürdü.",
+      en: "World Clock is an interactive timezone, geographic visualization, and SEO-driven city directory application developed under garage.ist using React 18, Vite, and D3.js. It pairs a D3 projection rendering engine with an SSG/Prerender pipeline, solar terminator calculations, and multi-city meeting planner tools. I co-led the first version; another developer at the startup has carried it on since.",
+      tr: "World Clock; garage.ist bünyesinde React 18, Vite ve D3.js ile geliştirilen etkileşimli zaman dilimi, coğrafi görselleştirme ve SEO odaklı şehir rehberi uygulamasıdır. D3 tabanlı projeksiyon altyapısını SSG/Prerender motoru, güneş terminatörü hesaplamaları ve çoklu şehir toplantı planlama araçlarıyla birleştirir. İlk sürümün ortak baş geliştiricisiydim; sonrasında girişimden başka bir geliştirici projeyi sürdürdü.",
     },
     executiveSummary: {
       en: "Developed with React, D3.js, and Vite, World Clock utilizes a D3 projection rendering pipeline on HTML5 Canvas alongside an SSG/Prerender architecture for SEO optimization. The visualization morphs between an orthographic globe view and a flat map projection, supported by real-time solar position calculations, timezone offsets, DST rules, and prerendered static city directory pages.",
@@ -896,6 +923,13 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
     },
     tech: ["React 18", "D3.js", "Vite", "SSG / Prerender", "TopoJSON"],
     liveUrl: "https://worldclock.info",
+    screenshots: [
+      {
+        src: "/screenshots/worldclock/site.webp",
+        alt: { en: "World Clock home page: a world map with the live day-night line and city statistics", tr: "World Clock ana sayfası: canlı gece-gündüz çizgisiyle dünya haritası ve şehir istatistikleri" },
+        device: "desktop",
+      },
+    ],
   },
   itrms: {
     title: { en: "IT-RMS", tr: "IT-RMS" },
@@ -944,3 +978,41 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
     tech: ["Node.js", "Express.js", "MongoDB", "Mongoose", "PHP", "MySQL", "QR Code", "RBAC"],
   },
 };
+
+/** garage.ist stüdyosunda geliştirilen proje; bu projelerin `year` alanı yıl yerine stüdyo adını taşır */
+export function isStudioProject(project: ProjectData): boolean {
+  return project.year.en === "garage.ist";
+}
+
+/**
+ * Projenin kartta ve proje sayfasının başında neyle görüneceği:
+ * telefon ekranları, site görüntüsü, mimari diyagram ya da (hiçbiri yoksa) yalnızca nokta matris adı.
+ */
+export type ProjectVisualKind = "phones" | "site" | "diagram" | "name";
+
+export function projectVisualKind(project: ProjectData): ProjectVisualKind {
+  const first = project.screenshots?.[0];
+  if (first) return first.device === "desktop" ? "site" : "phones";
+  return project.mermaidDiagram ? "diagram" : "name";
+}
+
+const VISUAL_RANK: Record<ProjectVisualKind, number> = { phones: 0, site: 1, diagram: 2, name: 3 };
+
+/** Öne çıkan proje (ana sayfadaki kayıt); kendi görsel türünün başına alınır */
+const LEAD_PROJECT: ProjectKey = "mythos";
+
+/**
+ * Projeler sayfasındaki (ekran duvarı) sıra: önce ekranı olanlar, sonra diyagramlılar, en sonda yalnızca adı olanlar.
+ * Aynı türde öne çıkan proje, sonra yayınlananlar gelir; geri kalanında veri sırası korunur.
+ * Proje sayfasının "sonraki proje" bağlantısı da bu sırayı izler.
+ */
+export const DIRECTORY_ORDER: readonly ProjectKey[] = (Object.keys(PROJECT_DATA) as ProjectKey[])
+  .map((key, index) => ({ key, index, project: PROJECT_DATA[key] }))
+  .sort(
+    (a, b) =>
+      VISUAL_RANK[projectVisualKind(a.project)] - VISUAL_RANK[projectVisualKind(b.project)] ||
+      Number(b.key === LEAD_PROJECT) - Number(a.key === LEAD_PROJECT) ||
+      Number(Boolean(b.project.shipped)) - Number(Boolean(a.project.shipped)) ||
+      a.index - b.index,
+  )
+  .map(({ key }) => key);

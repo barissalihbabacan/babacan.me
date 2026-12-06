@@ -36,13 +36,29 @@ export const i18nData = {
     },
     description: {
       en: "Barış Salih Babacan | Systems Engineer and CTO in Istanbul. Local-first infrastructure in Rust, network protocol reverse engineering, and native mobile apps.",
-      tr: "Barış Salih Babacan | İstanbul merkezli Sistem Yazılımı Geliştiricisi & CTO. Rust ile yerel-öncelikli altyapı, ağ protokolü tersine mühendisliği ve native mobil uygulamalar.",
+      tr: "İstanbul merkezli Sistem Yazılımı Geliştiricisi & CTO. Rust ile yerel-öncelikli altyapı, ağ protokolü tersine mühendisliği ve native mobil uygulamalar.",
     },
+    /** Paylaşım kartları (og/twitter) için kısa açıklama; önizlemeler ~125 karakterden sonrasını keser */
+    shareDescription: {
+      en: "Systems engineer and CTO in Istanbul: local-first Rust infrastructure, protocol reverse engineering and native apps.",
+      tr: "Rust ile yerel-öncelikli altyapı, ağ protokolü tersine mühendisliği ve native uygulamalar geliştiren İstanbul merkezli CTO.",
+    },
+  },
+  notFound: {
+    breadcrumbHome: { tr: "Ana sayfa", en: "Home" },
+    label: { tr: "404 — Sayfa Bulunamadı", en: "404 — Page Not Found" },
+    title: { tr: "Bu adres mevcut değil", en: "This page does not exist" },
+    lead: {
+      tr: "Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir.",
+      en: "The page you are looking for may have moved or never existed.",
+    },
+    home: { tr: "Ana sayfa", en: "Home" },
+    projects: { tr: "Projeler", en: "Projects" },
   },
   hero: {
     roles: {
-      en: "CTO @ Garage.ist · Systems Engineer",
-      tr: "Garage.ist CTO'su · Sistem Yazılımı Geliştiricisi",
+      en: "CTO @ garage.ist · Systems Engineer",
+      tr: "garage.ist CTO'su · Sistem Yazılımı Geliştiricisi",
     },
     // Ad iki satırda çizilir; soyadı ikincil renkte (HeroSection). Dile göre değişmez.
     name: {
@@ -88,8 +104,8 @@ export const i18nData = {
     },
     notes: [
       {
-        en: "At Garage.ist, a small product studio, I make iOS and Android apps and websites.",
-        tr: "Küçük bir ürün stüdyosu olan Garage.ist'te iOS ve Android uygulamaları ve web siteleri yapıyorum.",
+        en: "At garage.ist, a small product studio, I make iOS and Android apps and websites.",
+        tr: "Küçük bir ürün stüdyosu olan garage.ist'te iOS ve Android uygulamaları ve web siteleri yapıyorum.",
       },
       {
         en: "On my own time I write local-first tools in Rust and publish them as open source.",
@@ -102,7 +118,7 @@ export const i18nData = {
     ],
     // Konum İletişim'de gösterildiği için burada tekrar edilmez
     record: [
-      { label: { en: "Role", tr: "Görev" }, value: { en: "CTO, Garage.ist", tr: "Garage.ist CTO'su" } },
+      { label: { en: "Role", tr: "Görev" }, value: { en: "CTO, garage.ist", tr: "garage.ist CTO'su" } },
       { label: { en: "Since", tr: "Başlangıç" }, value: { en: "October 2024", tr: "Ekim 2024" } },
       { label: { en: "University", tr: "Okul" }, value: { en: "Istanbul University", tr: "İstanbul Üniversitesi" } },
       { label: { en: "Program", tr: "Bölüm" }, value: { en: "Computer programming", tr: "Bilgisayar programcılığı" } },
@@ -120,12 +136,43 @@ export const i18nData = {
     explore: { en: "Explore", tr: "İncele" },
     /** Bölüm sonundaki okuma: sayılar veriden hesaplanır */
     index: {
-      garage: { en: "Garage.ist projects", tr: "Garage.ist projeleri" },
+      garage: { en: "garage.ist projects", tr: "garage.ist projeleri" },
       shipped: { en: "Shipped products", tr: "Yayınlanan ürünler" },
       all: { en: "All projects", tr: "Tüm projeler" },
     },
-    highlights: { en: "Key highlights", tr: "Öne çıkan özellikler" },
-    techStack: { en: "Technologies & stack", tr: "Kullanılan teknolojiler" },
+  },
+  /** Projeler sayfası (/en/projects, /tr/projeler) */
+  projectsPage: {
+    breadcrumbHome: { en: "Home", tr: "Ana sayfa" },
+    title: { en: "Projects", tr: "Projeler" },
+    lead: {
+      en: "Everything I have built on my own and at garage.ist: apps, games, websites and one hardware system.",
+      tr: "Kendi başıma ve garage.ist'te geliştirdiğim her şey: uygulamalar, oyunlar, web siteleri ve bir donanım sistemi.",
+    },
+    metaTitle: { en: "Projects | Barış Salih Babacan", tr: "Projeler | Barış Salih Babacan" },
+    filterLabel: { en: "Filter projects", tr: "Projeleri filtrele" },
+    /** Ekran okuyucuya filtre sonrası duyurulan sayı */
+    showing: { en: "projects shown", tr: "proje gösteriliyor" },
+    showingOne: { en: "project shown", tr: "proje gösteriliyor" },
+  },
+  /** Proje sayfası (/en/projects/[slug], /tr/projeler/[slug]) */
+  projectDetail: {
+    role: { en: "Role", tr: "Rol" },
+    year: { en: "Year", tr: "Yıl" },
+    studio: { en: "Studio", tr: "Stüdyo" },
+    stack: { en: "Stack", tr: "Teknoloji" },
+    repo: { en: "View on GitHub", tr: "GitHub'da gör" },
+    overview: { en: "Overview", tr: "Genel bakış" },
+    problem: { en: "Problem", tr: "Problem" },
+    approach: { en: "Approach", tr: "Yaklaşım" },
+    architecture: { en: "Architecture", tr: "Mimari" },
+    tradeoffs: { en: "Trade-offs", tr: "Ödünleşimler" },
+    highlights: { en: "Highlights", tr: "Öne çıkanlar" },
+    screenshots: { en: "Screenshots", tr: "Ekranlar" },
+    diagramLabel: { en: "system architecture diagram", tr: "sistem mimarisi diyagramı" },
+    pagerLabel: { en: "More projects", tr: "Diğer projeler" },
+    next: { en: "Next project", tr: "Sonraki proje" },
+    allProjects: { en: "All projects", tr: "Tüm projeler" },
   },
   github: {
     sectionLabel: { en: "02 / GitHub", tr: "02 / GitHub" },

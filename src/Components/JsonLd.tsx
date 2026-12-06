@@ -18,7 +18,7 @@ export default function JsonLd({ lang, selectedProjectSlug }: JsonLdProps) {
     jobTitle: "Systems Engineer & Chief Technology Officer",
     worksFor: {
       "@type": "Organization",
-      name: "Garage.ist",
+      name: "garage.ist",
       url: "https://garage.ist",
     },
     url: BASE_URL,
@@ -48,7 +48,7 @@ export default function JsonLd({ lang, selectedProjectSlug }: JsonLdProps) {
     url: BASE_URL,
     name: "Barış Salih Babacan — Systems Engineer & CTO",
     description:
-      "Official portfolio and technical architecture platform of Barış Salih Babacan, CTO at Garage.ist and Systems Engineer.",
+      "Official portfolio and technical architecture platform of Barış Salih Babacan, CTO at garage.ist and Systems Engineer.",
     inLanguage: ["en", "tr"],
     publisher: {
       "@id": `${BASE_URL}/#person`,

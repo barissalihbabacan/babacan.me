@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: LangPageProps): Promise<Metad
     pathFor: () => "",
     title: UI_DICTIONARY.seo.title[lang],
     description: UI_DICTIONARY.seo.description[lang],
+    shareDescription: UI_DICTIONARY.seo.shareDescription[lang],
   });
 }
 
