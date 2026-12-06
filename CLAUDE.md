@@ -35,7 +35,7 @@ npm run deploy      # firebase deploy (predeploy olarak build çalışır)
 
 ## Derleme ve Dizin Düzeni
 
-- **Next.js Statik Çıktı (`output: "export"`):** Tüm rotalar derleme zamanında (`generateStaticParams`) tam statik HTML dosyaları olarak üretilir.
+- **Next.js Statik Çıktı (`output: "export"`):** Tüm rotalar derleme zamanında (`generateStaticParams`) tam statik HTML dosyaları olarak üretilir. `useSearchParams` kullanan bileşen statik çıktıda en yakın `Suspense` sınırının içini boş bırakır ve orası yalnızca tarayıcıda çizilir; dev sunucusu bunu göstermez, yalnızca `out/*.html` gösterir. Bu yüzden `useSearchParams` sayfanın içeriğini değil, yalnızca küçük bir yardımcı bileşeni sarmalı (örnek: `ProjectsDirectoryView` içindeki `FilterSync`).
 - **Statik Varlıklar (`public/`):** CV PDF'leri (`cv/`), mimari diyagramlar (`diagrams/*.svg`), ekran görüntüleri (`screenshots/<slug>/*.webp`), varsayılan paylaşım görseli (`og-image.png`), `robots.txt`, `llms.txt` ve `llms-full.txt` statik varlık dizininde yer alır.
 - **Derleme Çıktısı:** Firebase Hosting tarafından sunulan `out/` dizini `.gitignore` içindedir; bu dizindeki dosyalar asla elle düzenlenmez.
 - **Yalnızca TypeScript:** Depoda `.js` / `.mjs` / `.cjs` dosyası yoktur; ayar dosyaları ve script'ler de `.ts` olarak yazılır (`next.config.ts`, `postcss.config.ts`, `scripts/*.ts`). `package.json` `"type": "module"` tanımlar.
