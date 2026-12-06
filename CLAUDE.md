@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Bu belge, bu depoda (**babacan.me**) çalışan Claude Code ve diğer yapay zeka geliştirme araçları için mimari ve operasyonel rehberdir.
 
-**babacan.me**; **Next.js (App Router, `output: "export"`) + React 19 + TypeScript (`.tsx`) + Tailwind CSS** ile geliştirilmiş, çift dilli (TR / EN) ve Firebase Hosting üzerinde sunulan kişisel portfolyo sitesidir.
+**babacan.me**; **Next.js (App Router, `output: "export"`) + React 19 + TypeScript (`.tsx`) + Tailwind CSS v4** ile geliştirilmiş, çift dilli (TR / EN) ve Firebase Hosting üzerinde sunulan kişisel portfolyo sitesidir.
 
 - Mühendislik, tip güvenliği, isimlendirme ve enum kuralları için **[`RULES.md`](./RULES.md)** dosyasını inceleyin.
 - Görsel tasarım dili ve token değerleri için **[`DESIGN.md`](./DESIGN.md)** dosyasını inceleyin.
@@ -37,7 +37,9 @@ npm run deploy      # firebase deploy (predeploy olarak build çalışır)
 - **Next.js Statik Çıktı (`output: "export"`):** Tüm rotalar derleme zamanında (`generateStaticParams`) tam statik HTML dosyaları olarak üretilir.
 - **Statik Varlıklar (`public/`):** CV PDF'leri (`cv/`), mimari diyagramlar (`diagrams/*.svg`), ekran görüntüleri (`screenshots/<slug>/*.webp`), varsayılan paylaşım görseli (`og-image.png`), `robots.txt`, `llms.txt` ve `llms-full.txt` statik varlık dizininde yer alır.
 - **Derleme Çıktısı:** Firebase Hosting tarafından sunulan `out/` dizini `.gitignore` içindedir; bu dizindeki dosyalar asla elle düzenlenmez.
-- **GitHub Verisi (`prebuild`):** `scripts/fetch-github-data.mjs` derleme öncesinde çalışarak `public/github-data.json` dosyasını üretir (token olmadan anonim istekle dener; API/ağ hatasında mevcut dosya korunur, hiç yoksa boş bir iskelet yazılır ve derleme devam eder; dosya repoda takip edildiği için yerel `build` sonrası diff'te görünebilir).
+- **Yalnızca TypeScript:** Depoda `.js` / `.mjs` / `.cjs` dosyası yoktur; ayar dosyaları ve script'ler de `.ts` olarak yazılır (`next.config.ts`, `postcss.config.ts`, `scripts/*.ts`). `package.json` `"type": "module"` tanımlar.
+- **Tailwind v4:** Tailwind, resmi Next.js eklentisi `@tailwindcss/postcss` ile çalışır; `postcss.config.ts` bu eklentiyi yükler ve dosyayı Turbopack (Next 16'nın varsayılan derleyicisi, `dev` ve `build`) okur. `tailwind.config.*` yoktur; tema `globals.css` içindeki `@import "tailwindcss"` ve `@theme` bloğundadır.
+- **GitHub Verisi (`prebuild`):** `scripts/fetch-github-data.ts` derleme öncesinde çalışarak `public/github-data.json` dosyasını üretir (token olmadan anonim istekle dener; API/ağ hatasında mevcut dosya korunur, hiç yoksa boş bir iskelet yazılır ve derleme devam eder; dosya repoda takip edildiği için yerel `build` sonrası diff'te görünebilir). Script Node'un yerleşik tip silme özelliğiyle derlenmeden çalışır (Node ≥ 24, `engines` alanı ve CI ile aynı); bu yüzden script'lerde yalnızca silinebilen TS sözdizimi kullanılır (`enum`, `namespace`, parametre özellikleri yok) ve tipler `import type` ile alınır.
 - **LLM Bağlam Dosyaları:** `llms.txt` ve `llms-full.txt` dosyaları el ile güncellenir; site içeriği, proje listesi ve CV ile her zaman tutarlı tutulmalıdır.
 - **CV:** `public/cv/` altında Markdown kaynakları (`cv_en_v2.md`, `cv_tr_v2.md`) ve hazır PDF'ler birlikte tutulur. Depoda artık PDF üretici script yoktur (`scripts/build-cv.mjs` ve `npm run cv` kaldırıldı); PDF elle yeniden üretildiğinde `.md` ile tutarlı olmalı ve metin katmanı `pdftotext` ile doğrulanmalıdır (Inter fontunun `calt` özelliği `+` karakterini düşürerek ATS tarayıcılarında `"C++"` ifadesini `"C"` yapabilir).
 - **Site Haritası (`sitemap.xml`):** Tüm statik rotalardan otomatik üretilir, elle düzenlenmez.

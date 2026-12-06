@@ -2,9 +2,13 @@
   "name": "babacan.me",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "dev": "next dev -H 0.0.0.0",
-    "prebuild": "node --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/fetch-github-data.mjs",
+    "prebuild": "node --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/fetch-github-data.ts",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
