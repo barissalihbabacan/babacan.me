@@ -24,8 +24,6 @@ export default function NavigationHeader({ currentLocale }: NavigationHeaderProp
   const pathname = usePathname() || `/${currentLocale}`;
   const targetLocale: Locale = currentLocale === "tr" ? "en" : "tr";
   const { nav, hero } = UI_DICTIONARY;
-  // Ana sayfada satır Hero'nun kadraj köşelerinin içine girer; diğer sayfalarda içerikle aynı hizadadır
-  const isHome = pathname === `/${currentLocale}`;
 
   // Mevcut yolun dil önekini hedef dille değiştirir (/tr/... -> /en/...)
   const switchLocalePath = pathname.startsWith(`/${currentLocale}`)
@@ -60,7 +58,8 @@ export default function NavigationHeader({ currentLocale }: NavigationHeaderProp
         aria-label={nav.mainNav[currentLocale]}
       >
         <Box className="max-w-container-max mx-auto px-margin-desktop">
-          <Box className={`${isHome ? "px-6" : ""} flex items-center justify-between gap-4 font-label-mono text-label-sm`}>
+          {/* px-6: satır ana sayfada Hero'nun kadraj köşelerinin içinde durur; logo sayfa değişince kaymasın diye her sayfada aynıdır */}
+          <Box className="px-6 flex items-center justify-between gap-4 font-label-mono text-label-sm">
             {/* Doto monogram; başlıklar gibi birkaç noktası rastgele söner */}
             <TextLink
               href={`/${currentLocale}`}
