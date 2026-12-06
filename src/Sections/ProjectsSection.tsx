@@ -9,7 +9,7 @@ import Heading from "@/Components/Heading";
 import Text from "@/Components/Text";
 import List from "@/Components/List";
 import { FontSize, HeadingVariant, TextVariant } from "@/DesignSystem";
-import { PROJECT_DATA, type ProjectKey } from "@/Data/projectsData";
+import { PROJECT_DATA, isStudioProject, type ProjectKey } from "@/Data/projectsData";
 import { projectsSegment } from "@/Utils/seo";
 
 /** Tam kayıt olarak öne çıkan proje */
@@ -19,7 +19,7 @@ const INDEX: readonly ProjectKey[] = ["sortify", "plus-tv", "qpass", "itrms", "o
 
 const ALL = Object.values(PROJECT_DATA);
 const COUNTS = {
-  garage: ALL.filter((p) => p.year.en === "Garage.ist").length,
+  garage: ALL.filter(isStudioProject).length,
   shipped: ALL.filter((p) => p.shipped).length,
   all: ALL.length,
 };
@@ -30,7 +30,7 @@ export interface ProjectsSectionProps {
 
 /**
  * Ana sayfa Seçilmiş çalışmalar bölümü: bir öne çıkan kayıt, altında kısa dizin,
- * en sonda Hero'daki gibi noktalı çizgili bir okuma (Garage.ist, yayınlananlar, tümü).
+ * en sonda Hero'daki gibi noktalı çizgili bir okuma (garage.ist, yayınlananlar, tümü).
  */
 export default function ProjectsSection({ currentLocale }: ProjectsSectionProps) {
   const { projects } = UI_DICTIONARY;
