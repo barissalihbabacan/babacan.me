@@ -1,9 +1,9 @@
 # Barış Salih Babacan — Systems Engineer & CTO
 
-> Portfolio of Barış Salih Babacan, CTO at Garage.ist, an Istanbul product studio. He builds local-first infrastructure in Rust, reverse-engineers network protocols, and ships native iOS and Android apps. He is also a novelist.
+> Portfolio of Barış Salih Babacan, CTO at garage.ist, an Istanbul product studio. He builds local-first infrastructure in Rust, reverse-engineers network protocols, and ships native iOS and Android apps. He is also a novelist.
 
 ## Core Profile
-- **Role**: CTO & Lead Developer @ Garage.ist (since Oct 2024; two-developer team) · Systems Engineer
+- **Role**: CTO & Lead Developer @ garage.ist (since Oct 2024; two-developer team) · Systems Engineer
 - **Location**: Istanbul, Turkey (open to remote)
 - **Education**: Associate degree in Computer Programming, Istanbul University (2024–present); Haydarpaşa Vocational & Technical High School, Network Management & Cyber Security (2020–2024)
 - **Email**: barissalih@babacan.me
@@ -45,7 +45,7 @@
 - **Tech**: Arduino (C++) · Python · PHP · MySQL · RFID
 - **Page**: https://babacan.me/en/projects/qpass
 
-## Garage.ist Projects
+## garage.ist Projects
 
 ### Sortify
 - **Description**: Game-based learning app for children aged 3–13, with supervision tools for parents and teachers. Native SwiftUI on iOS/iPadOS, six in-house Swift packages, Firebase, server-side StoreKit 2 verification. v2.3 on the App Store; he wrote 450+ of its 550+ commits.
@@ -84,7 +84,7 @@
 - **URL**: https://sporsayfasi.com
 - **Page**: https://babacan.me/en/projects/sporsayfasi
 
-### Garage.ist Website
+### garage.ist Website
 - **Description**: The studio's public website: a hand-written static site (HTML, CSS, vanilla JavaScript) on Firebase Hosting that showcases its products.
 - **Role**: Developer
 - **URL**: https://garage.ist
