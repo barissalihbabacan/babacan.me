@@ -69,8 +69,8 @@
   /* Bölüm belirme (RevealSection); zaman çizelgesi kaydırmaya bağlanır */
   --animate-reveal: fade-in-up auto linear both;
 
-  /* Hero kaydırma göstergesi: noktalar sırayla yanar; 3 tur sonra durur */
-  --animate-scroll-cue: scroll-cue var(--motion-scroll-cue-val) linear 3 both;
+  /* Hero kaydırma göstergesi: ok satırları yukarıdan aşağı sırayla yanar, sürekli döner */
+  --animate-scroll-cue: scroll-cue var(--motion-scroll-cue-val) linear infinite both;
 
   @keyframes scroll-cue {
     /* Başı ve sonu öğenin kendi (soluk) saydamlığıdır */

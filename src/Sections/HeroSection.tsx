@@ -11,8 +11,11 @@ import LineBreak from "@/Components/LineBreak";
 import TextLink from "@/Components/TextLink";
 import { ButtonSize, ButtonVariant, FontSize, HeadingVariant, TextVariant } from "@/DesignSystem";
 
-/** Kaydırma göstergesindeki nokta sayısı */
-const CUE_DOTS = 4;
+/**
+ * Kaydırma göstergesi: nokta matris iki aşağı ok (5 sütun). "X" yanan nokta, "." boşluk.
+ * Satırlar yukarıdan aşağı sırayla yanar; okun aktığı izlenimini verir.
+ */
+const CUE_ROWS = ["X...X", ".X.X.", "..X..", "X...X", ".X.X.", "..X.."] as const;
 
 const SHIPPED_COUNT = Object.values(PROJECT_DATA).filter((p) => p.shipped).length;
 
@@ -93,14 +96,23 @@ export default function HeroSection({ currentLocale }: HeroSectionProps) {
                     className="group flex flex-col items-center gap-2 min-h-9 text-on-surface-variant hover:text-primary transition-colors"
                   >
                     <Text as="span" className="font-label-mono text-label-xs">{hero.scroll[currentLocale]}</Text>
-                    <Box className="flex flex-col gap-1" aria-hidden="true">
-                      {Array.from({ length: CUE_DOTS }, (_, i) => (
-                        <Box
-                          key={i}
-                          className="size-1 bg-current opacity-50 motion-safe:animate-scroll-cue"
-                          style={{ animationDelay: `calc(var(--motion-scroll-cue-val) * ${i} / ${CUE_DOTS})` }}
-                        />
-                      ))}
+                    <Box
+                      className="grid grid-cols-5 gap-0.5 transition-transform group-hover:translate-y-0.5"
+                      aria-hidden="true"
+                    >
+                      {CUE_ROWS.flatMap((row, r) =>
+                        [...row].map((cell, c) => (
+                          <Box
+                            key={`${r}-${c}`}
+                            className={cell === "X" ? "size-1 bg-current opacity-50 motion-safe:animate-scroll-cue" : "size-1"}
+                            style={
+                              cell === "X"
+                                ? { animationDelay: `calc(var(--motion-scroll-cue-val) * ${r} / ${CUE_ROWS.length})` }
+                                : undefined
+                            }
+                          />
+                        )),
+                      )}
                     </Box>
                   </TextLink>
                 </Box>

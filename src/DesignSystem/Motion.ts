@@ -9,7 +9,7 @@ export enum MotionDuration {
   Slow = "500ms",
   /** JS ölçümü hiç bitmezse (eski tarayıcı) gizlenen nokta yazının yine de görüneceği an */
   DotRevealFallback = "3s",
-  /** Hero kaydırma göstergesinde bir noktanın sütunu baştan sona geçişi; 3 tur 5 saniyenin altında kalır */
+  /** Hero kaydırma göstergesinde ok satırlarının bir tur yanıp sönme süresi (sürekli döner) */
   ScrollCue = "1.5s",
 }
 
