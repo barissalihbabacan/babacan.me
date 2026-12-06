@@ -12,6 +12,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "cv": "node scripts/build-cv.ts",
     "deploy": "firebase deploy"
   },
   "dependencies": {
