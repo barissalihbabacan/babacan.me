@@ -106,7 +106,7 @@ Site bir "beni işe alın" sayfası değil, sahibini ve geliştirdiği açık ka
 - **Analitik:** Yalnızca **Google Tag Manager (`GTM-5XX6K3J5`)** kullanılır (GA4 `G-YJJS8RBN8E` verisini GTM iletir). Mükerrer sayımı önlemek için Firebase Analytics SDK eklenmemelidir. Firebase yalnızca Hosting için kullanılır. `firebase.json` içindeki CSP başlığı yeni dış kaynaklar eklendiğinde güncellenmeli ve `'unsafe-eval'` içermemelidir.
 - **Erişilebilirlik ve Hareket:**
   - Global `:focus-visible` odak çerçevesi korunmalıdır (`focus-visible:outline-none` veya aynı renkte görünmez odak halkaları eklenmemelidir).
-  - `prefers-reduced-motion` etkin olduğunda tüm sürekli animasyonlar ve yumuşak kaydırmalar durmalıdır; 5 saniyeden uzun süren hareketler durdurulabilir olmalıdır (sitede böyle bir hareket yoktur; Hero'daki kaydırma göstergesi 5 saniyenin altında durur).
+  - `prefers-reduced-motion` etkin olduğunda tüm sürekli animasyonlar ve yumuşak kaydırmalar durmalıdır; 5 saniyeden uzun süren hareketler durdurulabilir olmalıdır (Hero'daki kaydırma göstergesi ve nokta matris yazıların yanıp sönmesi (`TwinkleDots`) sürekli döner; ikisi de yalnızca hareketi azaltma tercihiyle durur, sayfada ayrı bir durdurma kontrolü yoktur).
   - Hero'da grafik yoktur; tam ekran sahneyi nokta matris ad, özet ve değerler taşır.
   - Tüm etkileşimli öğeler en az `36px` (`min-h-9`) dokunma yüksekliğine sahip olmalıdır.
 
