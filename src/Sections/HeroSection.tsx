@@ -1,4 +1,5 @@
-import { type Locale } from "@/I18n";
+import type { ReactNode } from "react";
+import { LOCALES, type Locale, type LocalizedText } from "@/I18n";
 import { UI_DICTIONARY } from "@/Data/i18nData";
 import { PROJECT_DATA } from "@/Data/projectsData";
 import LatinText from "@/Components/LatinText";
@@ -18,6 +19,35 @@ import { ButtonSize, ButtonVariant, FontSize, HeadingVariant, TextVariant } from
 const CUE_ROWS = ["X...X", ".X.X.", "..X..", "X...X", ".X.X.", "..X.."] as const;
 
 const SHIPPED_COUNT = Object.values(PROJECT_DATA).filter((p) => p.shipped).length;
+
+interface StableLabelProps {
+  readonly text: LocalizedText;
+  readonly currentLocale: Locale;
+  /** Metinle birlikte ortalanan simge; düğmenin `icon` alanı yerine burada verilir */
+  readonly icon?: ReactNode;
+}
+
+/**
+ * Her dildeki metni aynı hücreye üst üste koyar, yalnızca geçerli dili gösterir. Etiket en uzun dil kadar yer kaplar;
+ * böylece dil değişince düğme genişlikleri ve yanlarındaki öğelerin (kaydırma göstergesi) yeri değişmez.
+ */
+function StableLabel({ text, currentLocale, icon }: StableLabelProps) {
+  return (
+    <Text as="span" className="grid justify-items-center">
+      {LOCALES.map((locale) => (
+        <Text
+          key={locale}
+          as="span"
+          aria-hidden={locale === currentLocale ? undefined : true}
+          className={`col-start-1 row-start-1 inline-flex items-center gap-(--btn-gap)${locale === currentLocale ? "" : " invisible"}`}
+        >
+          {text[locale]}
+          {icon}
+        </Text>
+      ))}
+    </Text>
+  );
+}
 
 export interface HeroSectionProps {
   readonly currentLocale: Locale;
@@ -81,12 +111,15 @@ export default function HeroSection({ currentLocale }: HeroSectionProps) {
                   href="#projects"
                   variant={ButtonVariant.Filled}
                   size={ButtonSize.Large}
-                  icon={<Icon name="arrow_forward" className="w-4 h-4" />}
                 >
-                  {hero.viewWork[currentLocale]}
+                  <StableLabel
+                    text={hero.viewWork}
+                    currentLocale={currentLocale}
+                    icon={<Icon name="arrow_forward" className="w-4 h-4" />}
+                  />
                 </Button>
                 <Button href="#contact" variant={ButtonVariant.Muted} size={ButtonSize.Large}>
-                  {hero.getInTouch[currentLocale]}
+                  <StableLabel text={hero.getInTouch} currentLocale={currentLocale} />
                 </Button>
 
                 {/* Kaydırma göstergesi: butonlarla değerler arasındaki boşluğun ortasında */}
