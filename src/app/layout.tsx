@@ -19,7 +19,11 @@ export const metadata: Metadata = {
   authors: [{ name: "Barış Salih Babacan" }],
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: [{ url: "/favicon.svg?v=3", type: "image/svg+xml" }],
+    // SVG desteklemeyen tarayıcılar ve otomatik /favicon.ico istekleri için ICO yedeği
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon.svg?v=3", type: "image/svg+xml" },
+    ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
 };
