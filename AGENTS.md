@@ -1,6 +1,6 @@
 # AGENTS.md — Yapay Zeka Ajanları İçin Çalışma Kuralları
 
-Bu depo (**babacan.me**), **Next.js (App Router, Static Export) + React 19 + TypeScript (`.tsx`) + Tailwind CSS** ile geliştirilen, çift dilli (TR / EN) ve Firebase Hosting üzerinde barındırılan kişisel portfolyo projesidir.
+Bu depo (**babacan.me**), **Next.js (App Router, Static Export) + React 19 + TypeScript (`.tsx`) + Tailwind CSS v4** ile geliştirilen, çift dilli (TR / EN) ve Firebase Hosting üzerinde barındırılan kişisel portfolyo projesidir.
 
 Projede görev alan tüm yapay zeka ajanları herhangi bir kod üretmeden veya değişiklik yapmadan önce aşağıdaki temel belgeleri referans almalıdır:
 
