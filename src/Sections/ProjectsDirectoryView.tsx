@@ -2,7 +2,7 @@
 
 import { useEffect, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { PROJECT_DATA, PROJECT_GROUPS, isStudioProject, type ProjectData } from "@/Data/projectsData";
+import { DIRECTORY_ORDER, PROJECT_DATA, isStudioProject, type ProjectData } from "@/Data/projectsData";
 import { type Locale } from "@/I18n";
 import { UI_DICTIONARY } from "@/Data/i18nData";
 import Box from "@/Components/Box";
@@ -11,7 +11,7 @@ import List from "@/Components/List";
 import Text from "@/Components/Text";
 import TextLink from "@/Components/TextLink";
 import { FontSize, HeadingVariant, LayoutWidth, TextVariant } from "@/DesignSystem";
-import ProjectCard from "./ProjectCard";
+import ProjectTile from "./ProjectTile";
 import LeaderRow from "./LeaderRow";
 
 /** Adresteki `?filter=` değerleri; ana sayfadaki okuma satırları `garage` ve `shipped` ile buraya bağlanır */
@@ -66,8 +66,8 @@ interface ProjectsDirectoryViewProps {
 }
 
 /**
- * Projeler sayfası: Doto başlık ve tek cümlelik giriş, ana sayfadaki okumanın aynısı olan filtre satırları,
- * altında iki grup (bağımsız projeler, garage.ist stüdyosu) halinde ana sayfadaki tek satırlık dizin.
+ * Projeler sayfası (ekran duvarı): Doto başlık ve tek cümlelik giriş, ana sayfadaki okumanın aynısı olan filtre
+ * satırları, altında her projenin kendi ekranıyla durduğu kart ızgarası. Sıra `DIRECTORY_ORDER`'dır.
  */
 export default function ProjectsDirectoryView({ currentLocale }: ProjectsDirectoryViewProps) {
   const { nav, projects, projectsPage } = UI_DICTIONARY;
@@ -79,10 +79,7 @@ export default function ProjectsDirectoryView({ currentLocale }: ProjectsDirecto
     window.history.replaceState(window.history.state, "", url);
   };
 
-  const groups = PROJECT_GROUPS.map((group) => ({
-    ...group,
-    keys: group.keys.filter((key) => MATCHES[filter](PROJECT_DATA[key])),
-  })).filter((group) => group.keys.length > 0);
+  const keys = DIRECTORY_ORDER.filter((key) => MATCHES[filter](PROJECT_DATA[key]));
   const count = COUNTS[filter];
   const readoutLabels: Record<FilterCategory, string> = {
     garage: projects.index.garage[currentLocale],
@@ -145,36 +142,11 @@ export default function ProjectsDirectoryView({ currentLocale }: ProjectsDirecto
           {`${count} ${count === 1 ? projectsPage.showingOne[currentLocale] : projectsPage.showing[currentLocale]}`}
         </Text>
 
-        {groups.map((group) => {
-          const text = projectsPage.groups[group.id];
-          const headingId = `group-${group.id}`;
-          return (
-            <Box as="section" key={group.id} aria-labelledby={headingId} className="mt-16">
-              <Box className="flex items-center gap-4">
-                <Heading
-                  id={headingId}
-                  level={2}
-                  variant={HeadingVariant.Eyebrow}
-                  className="text-label-sm text-on-surface"
-                >
-                  {text.title[currentLocale]}
-                </Heading>
-                <Box className="flex-1 border-t border-dotted border-on-surface/25" aria-hidden="true" />
-                <Text as="span" className="font-label-mono text-label-sm text-on-surface-variant tabular-nums">
-                  {group.keys.length}
-                </Text>
-              </Box>
-              <Text variant={TextVariant.Body} className="mt-2 mb-6">
-                {text.desc[currentLocale]}
-              </Text>
-              <List className="border-b border-dotted border-on-surface/25">
-                {group.keys.map((key) => (
-                  <ProjectCard key={key} projectKey={key} lang={currentLocale} inDirectory />
-                ))}
-              </List>
-            </Box>
-          );
-        })}
+        <List className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
+          {keys.map((key) => (
+            <ProjectTile key={key} projectKey={key} lang={currentLocale} />
+          ))}
+        </List>
       </Box>
     </Box>
   );

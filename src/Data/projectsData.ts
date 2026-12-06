@@ -32,6 +32,8 @@ export interface ProjectScreenshot {
   fullSrc?: string;
   alt: LocalizedText;
   caption?: LocalizedText;
+  /** Görüntünün çekildiği ekran; verilmezse dikey telefon ekranıdır. Web sitelerinin görüntüleri "desktop"tır. */
+  device?: "desktop";
 }
 
 /** liveUrl düğmesinin metni: mağaza bağlantıları mağaza adıyla gösterilir (cümle düzeninde). */
@@ -274,6 +276,13 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
     },
     tech: ["Next.js", "Firebase", "Playwright Stealth", "Firestore", "TypeScript", "XML Parser"],
     liveUrl: "https://gayrimenkuldunyasi.com",
+    screenshots: [
+      {
+        src: "/screenshots/gayrimenkuldunyasi/site.webp",
+        alt: { en: "Gayrimenkul Dünyası home page: market, investment and regulation news", tr: "Gayrimenkul Dünyası ana sayfası: piyasa, yatırım ve mevzuat haberleri" },
+        device: "desktop",
+      },
+    ],
   },
   sortify: {
     shipped: true,
@@ -554,6 +563,13 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
     },
     tech: ["React 19", "TypeScript", "Vite", "HTML5 Canvas", "Firebase", "Tailwind CSS"],
     liveUrl: "https://play.sortify.com",
+    screenshots: [
+      {
+        src: "/screenshots/playsortify/site.webp",
+        alt: { en: "Sortify Web sign-in screen: email, Google and kid account sign-in", tr: "Sortify Web giriş ekranı: e-posta, Google ve çocuk hesabıyla giriş" },
+        device: "desktop",
+      },
+    ],
   },
   // Magaza bilgilerinden (App Store, Ekim 2026); ayni yayinci hesabinda Sortify ile birlikte.
   rulesort: {
@@ -843,6 +859,13 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
     },
     tech: ["Next.js", "Firebase", "TypeScript", "REST API", "Firestore"],
     liveUrl: "https://sporsayfasi.com",
+    screenshots: [
+      {
+        src: "/screenshots/sporsayfasi/site.webp",
+        alt: { en: "Spor Sayfası home page: top stories and live scores", tr: "Spor Sayfası ana sayfası: manşet haberler ve canlı skorlar" },
+        device: "desktop",
+      },
+    ],
   },
   garageist: {
     title: { en: "garage.ist Website", tr: "garage.ist Web Sitesi" },
@@ -872,6 +895,13 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
     },
     tech: ["HTML", "CSS", "JavaScript", "Firebase Hosting"],
     liveUrl: "https://garage.ist",
+    screenshots: [
+      {
+        src: "/screenshots/garageist/site.webp",
+        alt: { en: "garage.ist website: the list of apps and sites the studio builds", tr: "garage.ist sitesi: stüdyonun geliştirdiği uygulama ve sitelerin listesi" },
+        device: "desktop",
+      },
+    ],
   },
   worldclock: {
     shipped: true,
@@ -922,6 +952,13 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
     },
     tech: ["React 18", "D3.js", "Vite", "SSG / Prerender", "TopoJSON"],
     liveUrl: "https://worldclock.info",
+    screenshots: [
+      {
+        src: "/screenshots/worldclock/site.webp",
+        alt: { en: "World Clock home page: a world map with the live day-night line and city statistics", tr: "World Clock ana sayfası: canlı gece-gündüz çizgisiyle dünya haritası ve şehir istatistikleri" },
+        device: "desktop",
+      },
+    ],
   },
   itrms: {
     title: { en: "IT-RMS", tr: "IT-RMS" },
@@ -976,37 +1013,35 @@ export function isStudioProject(project: ProjectData): boolean {
   return project.year.en === "garage.ist";
 }
 
-/** Projeler sayfasındaki gruplar; sırası sayfadaki sırasıdır */
-export type ProjectGroupId = "independent" | "studio";
+/**
+ * Projenin kartta ve proje sayfasının başında neyle görüneceği:
+ * telefon ekranları, site görüntüsü, mimari diyagram ya da (hiçbiri yoksa) yalnızca nokta matris adı.
+ */
+export type ProjectVisualKind = "phones" | "site" | "diagram" | "name";
 
-export interface ProjectGroup {
-  readonly id: ProjectGroupId;
-  readonly keys: readonly ProjectKey[];
+export function projectVisualKind(project: ProjectData): ProjectVisualKind {
+  const first = project.screenshots?.[0];
+  if (first) return first.device === "desktop" ? "site" : "phones";
+  return project.mermaidDiagram ? "diagram" : "name";
 }
 
-/** Bağımsız projelerde öne çıkan proje (ana sayfadaki kayıt) başa alınır */
+const VISUAL_RANK: Record<ProjectVisualKind, number> = { phones: 0, site: 1, diagram: 2, name: 3 };
+
+/** Öne çıkan proje (ana sayfadaki kayıt); kendi görsel türünün başına alınır */
 const LEAD_PROJECT: ProjectKey = "mythos";
 
-const ALL_KEYS = Object.keys(PROJECT_DATA) as ProjectKey[];
-
 /**
- * Projeler sayfasının grupları. Bağımsız projeler veri sırasıyla (öne çıkan en başta), stüdyo projeleri önce
- * yayınlananlar olmak üzere dizilir. Yeni bir proje PROJECT_DATA'ya eklenince kendiliğinden yerini bulur.
+ * Projeler sayfasındaki (ekran duvarı) sıra: önce ekranı olanlar, sonra diyagramlılar, en sonda yalnızca adı olanlar.
+ * Aynı türde öne çıkan proje, sonra yayınlananlar gelir; geri kalanında veri sırası korunur.
+ * Proje sayfasının "sonraki proje" bağlantısı da bu sırayı izler.
  */
-export const PROJECT_GROUPS: readonly ProjectGroup[] = [
-  {
-    id: "independent",
-    keys: ALL_KEYS.filter((key) => !isStudioProject(PROJECT_DATA[key])).sort(
-      (a, b) => Number(b === LEAD_PROJECT) - Number(a === LEAD_PROJECT),
-    ),
-  },
-  {
-    id: "studio",
-    keys: ALL_KEYS.filter((key) => isStudioProject(PROJECT_DATA[key])).sort(
-      (a, b) => Number(Boolean(PROJECT_DATA[b].shipped)) - Number(Boolean(PROJECT_DATA[a].shipped)),
-    ),
-  },
-];
-
-/** Projeler sayfasındaki sıra; proje sayfasının "sonraki proje" bağlantısı bu sırayı izler */
-export const DIRECTORY_ORDER: readonly ProjectKey[] = PROJECT_GROUPS.flatMap((group) => group.keys);
+export const DIRECTORY_ORDER: readonly ProjectKey[] = (Object.keys(PROJECT_DATA) as ProjectKey[])
+  .map((key, index) => ({ key, index, project: PROJECT_DATA[key] }))
+  .sort(
+    (a, b) =>
+      VISUAL_RANK[projectVisualKind(a.project)] - VISUAL_RANK[projectVisualKind(b.project)] ||
+      Number(b.key === LEAD_PROJECT) - Number(a.key === LEAD_PROJECT) ||
+      Number(Boolean(b.project.shipped)) - Number(Boolean(a.project.shipped)) ||
+      a.index - b.index,
+  )
+  .map(({ key }) => key);

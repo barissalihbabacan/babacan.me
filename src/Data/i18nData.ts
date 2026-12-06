@@ -154,22 +154,6 @@ export const i18nData = {
     /** Ekran okuyucuya filtre sonrası duyurulan sayı */
     showing: { en: "projects shown", tr: "proje gösteriliyor" },
     showingOne: { en: "project shown", tr: "proje gösteriliyor" },
-    groups: {
-      independent: {
-        title: { en: "Independent projects", tr: "Bağımsız projeler" },
-        desc: {
-          en: "Projects I started on my own or built for my school.",
-          tr: "Kendi başıma başlattığım ya da okulum için geliştirdiğim projeler.",
-        },
-      },
-      studio: {
-        title: { en: "garage.ist studio", tr: "garage.ist stüdyosu" },
-        desc: {
-          en: "Apps and websites built with the team at the studio where I am CTO.",
-          tr: "CTO'su olduğum stüdyoda ekiple geliştirdiğimiz uygulamalar ve siteler.",
-        },
-      },
-    },
   },
   /** Proje sayfası (/en/projects/[slug], /tr/projeler/[slug]) */
   projectDetail: {

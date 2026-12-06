@@ -96,8 +96,9 @@ Kullanıcıya görünen her metin hem `tr` hem `en` karşılığına sahip olmal
    - Yeni bir proje `PROJECT_DATA`'ya eklendiğinde statik rotalar ve site haritası otomatik üretilir; `llms.txt` / `llms-full.txt` elle güncellenir.
    - `summary`: Kartlarda ve detay sayfasının başında gösterilen, teknik olmayan okur için tek cümlelik sade özet.
    - `shipped: true`: Gerçek kullanıcılara ulaşmış ürünleri işaretler; Hero bölümündeki "yayınlanan ürün" sayısı buradan hesaplanır ve `/{lang}/{projects|projeler}?filter=shipped` adresine bağlanır.
-   - Projelerin kapak ve proje başına OG görseli yoktur; tüm sayfalar varsayılan `og-image.png` paylaşım görselini kullanır.
-   - `screenshots`: Yalnızca `.webp` formatındaki uygulama ekran görüntüleri. `ProjectScreenshots.tsx` içinde `IntersectionObserver`, `loading="lazy"`, `decoding="async"` ve sabit `aspect-ratio` ile yüklenir.
+   - Proje başına OG görseli yoktur; tüm sayfalar varsayılan `og-image.png` paylaşım görselini kullanır.
+   - `screenshots`: Yalnızca `.webp` formatında. Telefon projelerinde mağaza görselleridir ve proje sayfasında `ProjectScreenshots.tsx` karuselinde (`IntersectionObserver`, `loading="lazy"`, `decoding="async"`, sabit `aspect-ratio`) gösterilir. Web projelerinde canlı sitenin 1280×800 görüntüsüdür (`screenshots/<slug>/site.webp`, `device: "desktop"`) ve sahnede tek büyük görsel olarak durur.
+   - `projectVisualKind` projenin kartta ve proje sayfasının başında neyle görüneceğini seçer (`phones` / `site` / `diagram` / `name`); `DIRECTORY_ORDER` Projeler sayfasındaki (ekran duvarı) sırayı ve proje sayfasındaki "sonraki proje"yi bu türe göre belirler. Kart `ProjectTile` + `ProjectVisual`; ana sayfadaki tek satırlık dizin `ProjectCard`'dır.
 
 Site bir "beni işe alın" sayfası değil, sahibini ve geliştirdiği açık kaynak / stüdyo projelerini tanıtan kişisel bir portfolyodur (`DESIGN.md` → Brand & Style); CV indirme bağlantısı ikincil bir eylemdir.
 

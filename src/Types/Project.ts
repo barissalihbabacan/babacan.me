@@ -9,6 +9,8 @@ export interface ProjectScreenshot {
   readonly fullSrc?: string;
   readonly alt: LocalizedText;
   readonly caption?: LocalizedText;
+  /** Görüntünün çekildiği ekran; verilmezse dikey telefon ekranıdır. Web sitelerinin görüntüleri "desktop"tır. */
+  readonly device?: "desktop";
 }
 
 /**
