@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 Bu belge, bu depoda (**babacan.me**) çalışan Claude Code ve diğer yapay zeka geliştirme araçları için mimari ve operasyonel rehberdir.
 
 **babacan.me**; **Next.js (App Router, `output: "export"`) + React 19 + TypeScript (`.tsx`) + Tailwind CSS** ile geliştirilmiş, çift dilli (TR / EN) ve Firebase Hosting üzerinde sunulan kişisel portfolyo sitesidir.
@@ -16,12 +18,15 @@ Bu belge, bu depoda (**babacan.me**) çalışan Claude Code ve diğer yapay zeka
 
 ```bash
 npm install         # Bağımlılıkları yükler
-npm run dev         # Next.js geliştirme sunucusunu başlatır (http://localhost:3000)
+npm run dev         # Next.js geliştirme sunucusu (0.0.0.0:3000 üzerinde dinler)
 npm run typecheck   # TypeScript tip kontrolü (tsc --noEmit)
-npm run build       # prebuild (fetch-github-data) → next build (statik dışa aktarım)
-npm run start       # Statik derleme çıktısını yerel olarak önizler
-npm run cv          # Markdown kaynaklarından (cv_{en,tr}_v2.md) A4 PDF CV üretir (Firefox gerekir)
+npm run build       # prebuild (fetch-github-data) → next build → out/
+npx serve@latest out  # Derlenmiş statik çıktıyı önizler
+npm run deploy      # firebase deploy (predeploy olarak build çalışır)
 ```
+
+- Projede test, lint veya formatlama aracı yoktur; değişiklikten sonra tek otomatik kontrol `npm run typecheck`'tir (rotalar/statik çıktı etkileniyorsa `npm run build` de çalıştırın).
+- `npm run start` (`next start`) `output: "export"` ile **çalışmaz**; önizleme için yukarıdaki `serve` komutu kullanılır.
 
 - Dağıtım (deploy), `main` dalına yapılan push işlemlerinde (canlı kanal) ve PR'larda (önizleme kanalı) GitHub Actions üzerinden `GITHUB_TOKEN` ile `npm ci && npm run build` çalıştırılarak gerçekleştirilir.
 
@@ -30,11 +35,11 @@ npm run cv          # Markdown kaynaklarından (cv_{en,tr}_v2.md) A4 PDF CV üre
 ## Derleme ve Dizin Düzeni
 
 - **Next.js Statik Çıktı (`output: "export"`):** Tüm rotalar derleme zamanında (`generateStaticParams`) tam statik HTML dosyaları olarak üretilir.
-- **Statik Varlıklar:** CV PDF'leri, mimari diyagramlar (`diagrams/*.svg`), ekran görüntüleri (`screenshots/<slug>/*.webp`), varsayılan paylaşım görseli (`og-image.png`), `robots.txt`, `llms.txt` ve `llms-full.txt` statik varlık dizininde yer alır.
-- **Derleme Çıktısı:** Firebase Hosting tarafından sunulan statik çıktı dizini `.gitignore` içindedir; bu dizindeki dosyalar asla elle düzenlenmez.
-- **GitHub Verisi (`prebuild`):** `scripts/fetch-github-data.mjs` derleme öncesinde çalışarak statik `github-data.json` dosyasını üretir.
+- **Statik Varlıklar (`public/`):** CV PDF'leri (`cv/`), mimari diyagramlar (`diagrams/*.svg`), ekran görüntüleri (`screenshots/<slug>/*.webp`), varsayılan paylaşım görseli (`og-image.png`), `robots.txt`, `llms.txt` ve `llms-full.txt` statik varlık dizininde yer alır.
+- **Derleme Çıktısı:** Firebase Hosting tarafından sunulan `out/` dizini `.gitignore` içindedir; bu dizindeki dosyalar asla elle düzenlenmez.
+- **GitHub Verisi (`prebuild`):** `scripts/fetch-github-data.mjs` derleme öncesinde çalışarak `public/github-data.json` dosyasını üretir (token olmadan anonim istekle dener; API/ağ hatasında mevcut dosya korunur, hiç yoksa boş bir iskelet yazılır ve derleme devam eder; dosya repoda takip edildiği için yerel `build` sonrası diff'te görünebilir).
 - **LLM Bağlam Dosyaları:** `llms.txt` ve `llms-full.txt` dosyaları el ile güncellenir; site içeriği, proje listesi ve CV ile her zaman tutarlı tutulmalıdır.
-- **CV PDF Üretimi:** `scripts/build-cv.mjs` (headless Firefox, WebDriver BiDi `browsingContext.print`) Markdown kaynaklarını (`cv_en_v2.md`, `cv_tr_v2.md`) A4 PDF'e dönüştürür. Güncelleme yapıldığında önce `.md` dosyası düzenlenir, `npm run cv` çalıştırılır ve üretilen PDF metin katmanı `pdftotext` ile doğrulanır (Inter fontunun `calt` özelliği `+` karakterini düşürerek ATS tarayıcılarında `"C++"` ifadesini `"C"` yaptığı için script içinde `calt` devre dışı bırakılmıştır).
+- **CV:** `public/cv/` altında Markdown kaynakları (`cv_en_v2.md`, `cv_tr_v2.md`) ve hazır PDF'ler birlikte tutulur. Depoda artık PDF üretici script yoktur (`scripts/build-cv.mjs` ve `npm run cv` kaldırıldı); PDF elle yeniden üretildiğinde `.md` ile tutarlı olmalı ve metin katmanı `pdftotext` ile doğrulanmalıdır (Inter fontunun `calt` özelliği `+` karakterini düşürerek ATS tarayıcılarında `"C++"` ifadesini `"C"` yapabilir).
 - **Site Haritası (`sitemap.xml`):** Tüm statik rotalardan otomatik üretilir, elle düzenlenmez.
 
 ---
@@ -45,7 +50,7 @@ npm run cv          # Markdown kaynaklarından (cv_{en,tr}_v2.md) A4 PDF CV üre
 
 - **Strict TypeScript (`any` Yasağı):** Kod tabanında açık veya örtük `any` tipi, `as any` dönüşümü ve `@ts-ignore` kullanımı kesinlikle yasaktır.
 - **PascalCase Zorunluluğu:** Tüm React bileşenleri ve `.tsx` dosyaları (`ProjectCard.tsx`, `ProjectScreenshots.tsx`), tüm `interface` / `type` tanımları (`ProjectData`, `LocalizedText`) ve tüm `enum` isimleri ile üyeleri **PascalCase** olmalıdır.
-- **Tasarım Token Enum'ları:** Bileşenlerde sabit hex renkleri, rastgele piksel boyutları veya keyfi köşe yuvarlaklıkları kullanılmaz. `DESIGN.md` içindeki değerler `src/DesignSystem/` altındaki `enum` yapıları (`Colors`, `Spacing`, `CornerRoundness`, `Typography`, `Elevation`, `Motion`, `Opacity`) üzerinden yönetilir.
+- **Tasarım Token Enum'ları:** Bileşenlerde sabit hex renkleri, rastgele piksel boyutları veya keyfi köşe yuvarlaklıkları kullanılmaz. `DESIGN.md` içindeki değerler `src/DesignSystem/` altındaki `enum` yapıları (`Colors`, `Spacing`, `CornerRoundness`, `Typography`, `Elevation`, `Motion`, `Opacity`, `Texture`; hepsi `@/DesignSystem` üzerinden dışa aktarılır) üzerinden yönetilir.
   - `src/DesignSystem/DesignTokens.ts` her enum değerini bir `--*-val` CSS değişkenine bağlar; kök şablon bunu `:root` kuralı olarak basar ve `globals.css` içindeki `@theme` yalnızca bu değişkenleri okur. Yani `text-primary`, `rounded`, `py-section-y` gibi her Tailwind sınıfının değeri enumdan gelir; `globals.css`'e sabit değer yazılmaz.
   - Ortak arayüz bileşenleri (`Button`, `Tag`, `InputField`) değerlerini doğrudan enumlardan alır, görünümlerini `ButtonVariant` / `ButtonSize` / `TagVariant` / `TagSize` (`Variants.ts`) belirler. Yeni bir buton ya da etiket elle yazılmaz, bu bileşenler kullanılır.
   - **Klasör ayrımı:** `src/Components` yalnızca tek bir elementi çizen yapı taşlarını tutar: `Box` (div ve bölge etiketleri), `Heading` (h1–h4), `Text` (p, span, em…), `List`/`ListItem`, `TextLink`, `Img`, `LineBreak`, `PlainButton`, ayrıca `Button`, `Tag`, `InputField`, `Icon` ve satır içi SVG grafikleri. Birden çok bileşeni bir araya getiren her dosya (Hero, Projeler, Hakkımda, proje kartı, proje detayı, gezinme, alt bilgi…) `src/Sections` altındadır.
@@ -58,10 +63,12 @@ npm run cv          # Markdown kaynaklarından (cv_{en,tr}_v2.md) A4 PDF CV üre
 Her geçerli URL dil önekine sahiptir:
 
 - `/` → `localStorage["site-lang"]` veya `navigator.language` değerine göre `/tr` ya da `/en` rotasına yönlendirir.
-- `/{tr|en}` → Ana sayfa (Sıralama: **Hero → Projects → Open Source → Publications → About → Contact**).
-- `/tr/projeler` ve `/en/projects` → Projeler dizin sayfası (`ProjectsDirectoryPage`).
-- `/tr/projeler/[slug]` ve `/en/projects/[slug]` → Proje detay sayfası (`ProjectDetailPage`, `slug` değeri `ProjectKey` birliğinin bir üyesidir).
-- Diğer tüm yollar → `404.html` (`NotFoundPage`).
+- `/{tr|en}` → Ana sayfa (Sıralama: **Hero → Projects → Open Source → Publications → About → Contact**; bileşenler sırasıyla `HeroSection`, `ProjectsSection`, `GithubActivity`, `Writing`, `Experience`, `Contact`).
+- `/tr/projeler` ve `/en/projects` → Projeler dizin sayfası (`ProjectsDirectoryView`).
+- `/tr/projeler/[slug]` ve `/en/projects/[slug]` → Proje detay sayfası (`ProjectDetailView`, `slug` değeri `ProjectKey` birliğinin bir üyesidir).
+- Diğer tüm yollar → `404.html` (`not-found.tsx` → `NotFoundView`).
+
+TR ve EN segmentleri farklı olduğu için `src/app/[lang]/projects/` ve `src/app/[lang]/projeler/` iki ayrı rota ağacıdır; her ikisi de `generateStaticParams` ile **her iki dili** üretir ve yanlış dil/segment kombinasyonu Firebase'deki `301` ile düzeltilir. Bu sayfalardan birinde yapılan değişiklik diğerine de uygulanmalıdır. Dil listesi ve `resolveLocale` `@/I18n` içindedir; dile göre segment (`projectsSegment`) ve site URL'si `@/Utils/seo` içindedir. `src/app/sitemap.ts` de aynı kaynaklardan (`LOCALES`, `PROJECT_DATA`) üretilir.
 
 Firebase Hosting üzerinde **SPA catch-all yönlendirmesi yoktur**. Her geçerli URL statik olarak üretilmiş bir HTML dosyasıdır (`trailingSlash: false` ile `/en/projects/osmos` doğrudan `en/projects/osmos/index.html` dosyasını sunar), tanımsız URL'ler gerçek `404` HTTP durum koduyla `404.html` döndürür. Alternatif dil/segment yazımları (`/en/projeler/*`, `/tr/projects/*`) `firebase.json` içinde `301` yönlendirmesidir.
 
@@ -73,9 +80,9 @@ Kullanıcıya görünen her metin hem `tr` hem `en` karşılığına sahip olmal
 
 İki ana içerik kaynağı bulunur:
 
-1. **Arayüz Metinleri (`i18nData.ts`):** Yaprak düğümleri `{ tr, en }` olan iç içe nesne ağacı. HTML içeren metinler `dangerouslySetInnerHTML` ile basıldığında içinde `className` yerine `class` özniteliği kullanılmalıdır.
-2. **Proje Verileri (`projectsData.ts`):** `PROJECT_DATA: Record<ProjectKey, ProjectData>`.
-   - Yeni bir proje eklendiğinde `ProjectKey` tipi genişletilir ve statik rotalar otomatik üretilir.
+1. **Arayüz Metinleri (`src/Data/i18nData.ts`, `UI_DICTIONARY`):** Yaprak düğümleri `{ tr, en }` olan iç içe nesne ağacı. HTML içeren metinler `dangerouslySetInnerHTML` ile basıldığında içinde `className` yerine `class` özniteliği kullanılmalıdır.
+2. **Proje Verileri (`src/Data/projectsData.ts`):** `PROJECT_DATA: Record<ProjectKey, ProjectData>` (`ProjectKey` bu nesnenin anahtarlarından türetilir; `ProjectData` tipi `src/Types/Project.ts` içindedir).
+   - Yeni bir proje `PROJECT_DATA`'ya eklendiğinde statik rotalar ve site haritası otomatik üretilir; `llms.txt` / `llms-full.txt` elle güncellenir.
    - `summary`: Kartlarda ve detay sayfasının başında gösterilen, teknik olmayan okur için tek cümlelik sade özet.
    - `shipped: true`: Gerçek kullanıcılara ulaşmış ürünleri işaretler; Hero bölümündeki "yayınlanan ürün" sayısı buradan hesaplanır ve `/{lang}/{projects|projeler}?filter=shipped` adresine bağlanır.
    - Projelerin kapak ve proje başına OG görseli yoktur; tüm sayfalar varsayılan `og-image.png` paylaşım görselini kullanır.
@@ -85,7 +92,7 @@ Site bir "beni işe alın" sayfası değil, sahibini ve geliştirdiği açık ka
 
 ### 4. Mimari Diyagramlar
 
-`ProjectData.mermaidDiagram` diyagramın kaynak tanımını tutar ancak diyagramlar çalışma zamanında `mermaid` ile **çizilmez**. Önceden üretilmiş `diagrams/<slug>.svg` dosyaları `ArchitectureDiagram.tsx` tarafından çekilip satır içi (inline) olarak DOM'a yerleştirilir (SVG'ler `<foreignObject>` kullandığı için `<img>` yerine inline kullanılmalıdır). Bir projenin `mermaidDiagram` tanımı değişirse ilgili `.svg` dosyası da güncellenmelidir.
+`ProjectData.mermaidDiagram` diyagramın kaynak tanımını tutar ancak diyagramlar çalışma zamanında `mermaid` ile **çizilmez**. Önceden üretilmiş `public/diagrams/<slug>.svg` dosyaları `ArchitectureDiagram.tsx` tarafından istemcide `fetch` ile çekilip satır içi (inline) olarak DOM'a yerleştirilir (SVG'ler `<foreignObject>` kullandığı için `<img>` yerine inline kullanılmalıdır). Bir projenin `mermaidDiagram` tanımı değişirse ilgili `.svg` dosyası da güncellenmelidir.
 
 ### 5. GitHub Verileri ve Güvenlik
 
@@ -95,7 +102,7 @@ Site bir "beni işe alın" sayfası değil, sahibini ve geliştirdiği açık ka
 
 ### 6. SEO, Analitik ve Erişilebilirlik
 
-- **Merkezi SEO (`seo.ts`):** Sayfa başlığı, açıklama, `canonical`, `hreflang` (`tr`, `en`, `x-default`), Open Graph ve Schema.org JSON-LD verileri tek bir merkezden üretilir.
+- **Merkezi SEO (`src/Utils/seo.ts`, `pageMetadata`):** Sayfa başlığı, açıklama, `canonical`, `hreflang` (`tr`, `en`, `x-default`), Open Graph ve Schema.org JSON-LD verileri tek bir merkezden üretilir.
 - **Analitik:** Yalnızca **Google Tag Manager (`GTM-5XX6K3J5`)** kullanılır (GA4 `G-YJJS8RBN8E` verisini GTM iletir). Mükerrer sayımı önlemek için Firebase Analytics SDK eklenmemelidir. Firebase yalnızca Hosting için kullanılır. `firebase.json` içindeki CSP başlığı yeni dış kaynaklar eklendiğinde güncellenmeli ve `'unsafe-eval'` içermemelidir.
 - **Erişilebilirlik ve Hareket:**
   - Global `:focus-visible` odak çerçevesi korunmalıdır (`focus-visible:outline-none` veya aynı renkte görünmez odak halkaları eklenmemelidir).

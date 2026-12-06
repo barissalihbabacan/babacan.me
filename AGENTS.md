@@ -19,7 +19,6 @@ npm install         # Bağımlılıkları yükler
 npm run dev         # Next.js geliştirme sunucusunu başlatır (next dev)
 npm run typecheck   # TypeScript tip kontrolünü çalıştırır (tsc --noEmit)
 npm run build       # Prebuild (GitHub verisi) + Next.js statik dışa aktarım (output: "export")
-npm run cv          # Markdown kaynaklarından A4 CV PDF dosyalarını üretir
 ```
 
 ---
