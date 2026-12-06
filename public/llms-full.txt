@@ -26,12 +26,11 @@ This document gives AI models and search systems a full-text overview of Barış
 
 ## 3. Projects
 
-### 3.1 Osmos (open source)
-- **Role**: Founder & Lead Developer (2026–) · **Status**: alpha
-- **What it is**: a local-first version control engine.
-- **Architecture**: a three-crate Rust workspace. osmos-core detects file changes, stores BLAKE3-addressed blobs and keeps repository, commit and branch metadata in SQLite. osmos-daemon exposes ten typed commands (init, status, branch, switch, merge, commit, …) over a Unix domain socket with newline-delimited JSON and UUID-correlated requests. osmos-transport is reserved for the planned mDNS discovery + QUIC peer sync and is not implemented yet. Zero `unsafe` blocks. An early Tauri 2 + React 19 + TypeScript desktop client sits on top.
-- **Tech**: Rust · Tauri · React · TypeScript · SQLite · BLAKE3
-- **Repository**: https://github.com/Osmos-App/osmos-core
+### 3.1 Osmos
+- **Role**: Founder & Lead Developer (2026–) · **Status**: being rebuilt
+- **What it is**: a local-first project in Rust. It started as a local-first engine and is now being rebuilt around a new direction; details will be shared when it is ready.
+- **Tech**: Rust
+- **Page**: https://useosmos.com/building
 
 ### 3.2 Mythos (open source)
 - **Role**: Creator & Developer (2026) · **Status**: in development

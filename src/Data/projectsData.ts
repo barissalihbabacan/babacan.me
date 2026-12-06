@@ -65,58 +65,29 @@ export const PROJECT_DATA: Record<ProjectKey, ProjectData> = {
   osmos: {
     title: { en: "Osmos", tr: "Osmos" },
     summary: {
-      en: "Version control for your own files that runs entirely on your machine; syncing between devices comes next.",
-      tr: "Dosyalarınızın sürümlerini tamamen kendi bilgisayarınızda tutan bir sürüm kontrol aracı; cihazlar arası senkronizasyon sırada.",
+      en: "A local-first project in Rust, now being rebuilt with a new direction; details soon.",
+      tr: "Rust ile yazılan yerel-öncelikli bir proje; şu an yeni bir yönle yeniden inşa ediliyor, ayrıntılar yakında.",
     },
-    category: { en: "Local-first · Version control", tr: "Yerel-öncelikli · Sürüm kontrolü" },
-    status: { en: "Alpha", tr: "Alpha" },
+    category: { en: "Local-first · Rust", tr: "Yerel-öncelikli · Rust" },
+    status: { en: "Rebuilding", tr: "Yeniden inşa ediliyor" },
     year: { en: "2026–", tr: "2026–" },
     role: { en: "Founder & Lead Developer", tr: "Kurucu & Baş Geliştirici" },
     description: {
-      en: "Osmos is a local-first version control engine built on a memory-safe Rust core, content-addressable storage, and a local daemon API. A Tauri + React + TypeScript desktop client is in early development on top of it.",
-      tr: "Osmos; bellek güvenli Rust çekirdeği, içerik-adresli depolama ve yerel daemon API'si üzerine kurulu, yerel-öncelikli bir sürüm kontrol motorudur. Tauri + React + TypeScript masaüstü istemcisi erken geliştirme aşamasındadır.",
+      en: "Osmos started as a local-first engine written in Rust. It is now being rebuilt around a new direction, and the details will be shared on useosmos.com when it is ready.",
+      tr: "Osmos, Rust ile yazılmış yerel-öncelikli bir motor olarak başladı. Şimdi yeni bir yön etrafında yeniden inşa ediliyor; ayrıntılar hazır olduğunda useosmos.com'da paylaşılacak.",
     },
-    executiveSummary: {
-      en: "The core engine detects filesystem changes, stores BLAKE3-addressed blobs, and tracks repositories, commits, and branches in SQLite — all exposed to clients through a local daemon over a Unix domain socket using newline-delimited JSON. Local versioning, branching, and merging work today; multi-device sync is the next milestone, planned around mDNS peer discovery and a QUIC transport layer that is currently a reserved, unimplemented crate.",
-      tr: "Çekirdek motor, dosya sistemi değişikliklerini algılar, BLAKE3 özetli blob'ları saklar ve repository/commit/branch verilerini SQLite üzerinde takip eder — tüm bu işlevler, satır bazlı JSON formatı kullanan bir Unix domain socket daemon'u üzerinden istemcilere sunulur. Yerel sürümleme, dallanma ve birleştirme bugün çalışıyor; çok cihazlı senkronizasyon ise mDNS eş keşfi ve şu an sadece yer tutucu (henüz uygulanmamış) bir crate olan QUIC taşıma katmanı etrafında planlanan bir sonraki kilometre taşı.",
-    },
-    problem: {
-      en: "Cloud-centric synchronization services stream data through third-party infrastructure and lock users into vendor storage, access, and sync models — exposing privacy and control risks for creative and technical work that should stay under its owner's direct management.",
-      tr: "Bulut merkezli senkronizasyon hizmetleri, veri akışını üçüncü taraf altyapılar üzerinden gerçekleştirir ve kullanıcıyı servis sağlayıcının depolama, erişim ve senkronizasyon modeline bağımlı kılar — bu durum, sahibinin doğrudan kontrolünde kalması gereken yaratıcı ve teknik çalışmalar için gizlilik ve bağımlılık riski oluşturur.",
-    },
-    solution: {
-      en: "Osmos records file states in the monitored workspace as BLAKE3-addressed blobs in local content-addressable storage, with repository state tracked in SQLite and exposed over a local daemon socket. This local-first foundation is designed to extend to direct device-to-device sync once the planned mDNS discovery and QUIC transport layer is built.",
-      tr: "Osmos, izlenen çalışma alanındaki dosya durumlarını yerel içerik-adresli depolamada BLAKE3 özetli blob'lar olarak saklar; repository durumu SQLite üzerinde tutulur ve yerel bir daemon soketi üzerinden dışa açılır. Bu yerel-öncelikli temel, planlanan mDNS keşfi ve QUIC taşıma katmanı inşa edildiğinde cihazlar arası doğrudan senkronizasyona genişletilmek üzere tasarlanmıştır.",
-    },
-    architectureText: {
-      en: "The core is implemented in memory-safe Rust across three crates: osmos-core (change detection, blob storage, SQLite metadata), osmos-daemon (exposing a JSON wire protocol over a Unix domain socket), and osmos-transport (reserved for the future mDNS/QUIC layer). The desktop shell is an early-stage Tauri 2 + React 19 + TypeScript client.",
-      tr: "Çekirdek, bellek güvenli Rust ile üç crate üzerinde uygulanmıştır: osmos-core (değişiklik algılama, blob depolama, SQLite metadata), osmos-daemon (Unix domain socket üzerinden JSON protokolü sunan daemon) ve gelecekteki mDNS/QUIC katmanı için ayrılmış osmos-transport. Masaüstü kabuğu ise erken aşamadaki bir Tauri 2 + React 19 + TypeScript istemcisidir.",
-    },
-    tradeoffs: {
-      en: "Writing a custom content-addressable storage engine and daemon protocol from scratch — instead of wrapping an existing VCS — took longer to reach a usable local workflow, but keeps the wire protocol and storage format fully under Osmos's control, which matters once peer sync is added.",
-      tr: "Mevcut bir sürüm kontrol sistemini sarmalamak yerine içerik-adresli depolama motorunu ve daemon protokolünü sıfırdan yazmak, kullanılabilir bir yerel iş akışına ulaşmayı uzattı; ancak bu tercih, eş senkronizasyonu eklendiğinde önem kazanacak şekilde protokol ve depolama formatının tamamen Osmos'un kontrolünde kalmasını sağlıyor.",
-    },
-    mermaidDiagram: `graph LR
-    A[Tauri + React Desktop UI] -->|Unix Socket JSON| B[osmos-daemon]
-    B --> C[osmos-core Rust Engine]
-    C -->|BLAKE3 Blobs + SQLite| D[Local Disk]
-    C -.->|Planned: mDNS/QUIC| E[osmos-transport]`,
     highlights: {
       en: [
-        "Memory-safe Rust engine with content-addressable BLAKE3 blob storage and SQLite metadata.",
-        "Local daemon exposing repository, commit, and branch operations over a Unix domain socket.",
-        "Early-stage Tauri 2 + React 19 + TypeScript desktop client built on top of the core engine.",
-        "Peer-to-peer sync over mDNS and QUIC is designed and on the roadmap, not yet implemented.",
+        "Built in Rust with a local-first approach: your data stays on your own machine.",
+        "Being rebuilt around a new direction; progress is shared on useosmos.com/building.",
       ],
       tr: [
-        "İçerik-adresli BLAKE3 blob depolama ve SQLite metadata'ya sahip bellek güvenli Rust motoru.",
-        "Repository, commit ve branch işlemlerini Unix domain socket üzerinden sunan yerel daemon.",
-        "Çekirdek motor üzerine inşa edilen erken aşama Tauri 2 + React 19 + TypeScript masaüstü istemcisi.",
-        "mDNS ve QUIC üzerinden eşler arası senkronizasyon tasarlandı ve yol haritasında yer alıyor, henüz uygulanmadı.",
+        "Rust ile, yerel-öncelikli bir yaklaşımla yazılıyor: veriniz kendi bilgisayarınızda kalır.",
+        "Yeni bir yön etrafında yeniden inşa ediliyor; gelişmeler useosmos.com/building'de paylaşılıyor.",
       ],
     },
-    tech: ["Rust", "Tauri", "React", "TypeScript", "SQLite", "BLAKE3", "Local-First"],
-    githubUrl: "https://github.com/Osmos-App/osmos-core",
+    tech: ["Rust", "Local-First"],
+    liveUrl: "https://useosmos.com/building",
   },
   mythos: {
     title: { en: "Mythos", tr: "Mythos" },

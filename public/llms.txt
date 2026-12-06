@@ -13,17 +13,17 @@
 - **CV**: https://babacan.me/cv/Baris_Salih_Babacan_CV_EN.pdf (Turkish: https://babacan.me/cv/Baris_Salih_Babacan_CV_TR.pdf)
 
 ## Focus
-- **Local-first systems in Rust**: content-addressable storage (BLAKE3 + SQLite), Unix-socket daemons, JSON-RPC over stdio. Peer-to-peer sync is on the Osmos roadmap, not yet implemented.
+- **Local-first systems in Rust**: content-addressable storage (BLAKE3 + SQLite), Unix-socket daemons, JSON-RPC over stdio.
 - **Network protocol reverse engineering**: undocumented device APIs, HTTP Digest auth, PIN pairing, self-signed TLS.
 - **Native apps**: SwiftUI/MVVM on iOS and iPadOS, Android, Tauri on desktop.
 
 ## Open-Source & Personal Projects
 
 ### Osmos
-- **Description**: Local-first version control engine. Three-crate Rust workspace (osmos-core, osmos-daemon, osmos-transport) with BLAKE3 blob storage, SQLite metadata and a Unix-socket daemon. Early Tauri 2 + React desktop client. Status: alpha; mDNS/QUIC peer sync planned.
+- **Description**: Local-first project in Rust, now being rebuilt around a new direction; details soon.
 - **Role**: Founder & Lead Developer (2026–)
-- **Tech**: Rust · Tauri · React · TypeScript · SQLite · BLAKE3
-- **URL**: https://github.com/Osmos-App/osmos-core
+- **Tech**: Rust
+- **URL**: https://useosmos.com/building
 - **Page**: https://babacan.me/en/projects/osmos
 
 ### Mythos

@@ -24,7 +24,7 @@ const LANGUAGE_CELLS = 50;
 const LANGUAGE_CELL_KEYS = Array.from({ length: LANGUAGE_CELLS }, (_, i) => i);
 
 // Kodu herkese açık projeler; kartları Projeler bölümünde, burada repo linkleri yer alır
-const OPEN_SOURCE: readonly ProjectKey[] = ["osmos", "mythos"];
+const OPEN_SOURCE: readonly ProjectKey[] = ["mythos"];
 
 export interface GithubActivityProps {
   readonly currentLocale: Locale;
