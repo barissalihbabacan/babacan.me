@@ -17,9 +17,9 @@ This document gives AI models and search systems a full-text overview of Barış
 
 ## 2. Technical Stack
 - **Systems & Protocols**: Rust, content-addressable storage (BLAKE3), Unix domain sockets, JSON-RPC, IPC & sidecar processes, HTTP Digest auth, mDNS/DIAL discovery, serial & embedded (Arduino), Git internals
-- **Languages**: Rust, Swift, TypeScript, JavaScript, C++, Python, SQL
+- **Languages**: Rust, Swift, TypeScript, JavaScript, Kotlin, C++, Python, SQL
 - **Apple & Desktop**: SwiftUI, MVVM, Swift Package Manager, Tauri, App Store release
-- **Backend & Web**: Node.js, Express, React, Next.js, Firebase (Firestore, Functions, Auth), MongoDB, SQLite, PHP 8, MySQL
+- **Backend & Web**: Node.js, Express, React, Next.js, Firebase (Firestore, Functions, Auth), MongoDB, SQLite, D3.js, HTML5 Canvas, PHP 8, MySQL
 - **Practice & Tooling**: Git, GitHub Actions CI, code review workflows, unit testing & benchmarking, Wireshark, Linux
 
 ---
