@@ -58,7 +58,7 @@ interface SiteMetadataInput {
 }
 
 /**
- * Dil öneki olmayan sayfaların (kök yönlendirme ve 404) varsayılan etiketleri; kök şablonda kullanılır.
+ * Dil öneki olmayan kök (/) yönlendirme sayfasının etiketleri; (redirect) şablonunda kullanılır.
  * Paylaşım botları JS çalıştırmadığı için babacan.me kök adresi paylaşıldığında kart bu etiketlerden oluşur.
  * Metin, x-default olan İngilizce sürümdür.
  */

@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  experimental: {
+    // Site birden çok kök şablon kullandığı için eşleşmeyen adreslerin 404'ü app/global-not-found.tsx'ten gelir
+    globalNotFound: true,
+  },
 };
 
 export default nextConfig;

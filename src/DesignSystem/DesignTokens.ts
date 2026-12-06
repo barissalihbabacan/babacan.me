@@ -9,7 +9,7 @@ import { FontFamily, FontSize, LetterSpacing, LineHeight } from "./Typography";
  * Enum değerlerini CSS değişkenlerine bağlayan tek tablo.
  * `globals.css` içindeki `@theme` bu değişkenleri okur; böylece `text-primary`,
  * `rounded`, `px-margin-desktop` gibi her Tailwind sınıfının değeri buradaki enumlardan gelir.
- * Kök şablon (`app/layout.tsx`) bu tabloyu `:root` kuralı olarak sayfaya basar.
+ * Ortak kök iskelet (`app/RootDocument.tsx`) bu tabloyu `:root` kuralı olarak sayfaya basar.
  */
 const DESIGN_TOKENS: Readonly<Record<string, string>> = {
   // ── Renkler ──
@@ -77,7 +77,7 @@ const DESIGN_TOKENS: Readonly<Record<string, string>> = {
   "--transform-none-val": MotionTransform.None,
 };
 
-/** `:root { --x-val: ...; }` kuralı; kök şablonda bir kez basılır. */
+/** `:root { --x-val: ...; }` kuralı; RootDocument'ta bir kez basılır. */
 export const DESIGN_TOKENS_CSS = `:root{${Object.entries(DESIGN_TOKENS)
   .map(([name, value]) => `${name}:${value}`)
   .join(";")}}`;
