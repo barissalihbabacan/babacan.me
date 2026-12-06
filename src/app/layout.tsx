@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Colors, DESIGN_TOKENS_CSS } from "@/DesignSystem";
+import { UI_DICTIONARY } from "@/Data/i18nData";
+import { SITE_NAME, SITE_URL, siteMetadata } from "@/Utils/seo";
 import { doto, inter, jetbrainsMono } from "./fonts";
 
 /** Google Tag Manager kapsayıcısı; GA4 verisini GTM iletir (bkz. CLAUDE.md §6). */
@@ -13,10 +15,9 @@ const HTML_LANG_SCRIPT = `document.documentElement.lang=location.pathname.starts
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://babacan.me"),
-  title: "Barış Salih Babacan",
-  description: "Kişisel portfolyo ve sistem yazılımı projeleri.",
-  authors: [{ name: "Barış Salih Babacan" }],
+  metadataBase: new URL(SITE_URL),
+  ...siteMetadata({ title: UI_DICTIONARY.seo.title.en, description: UI_DICTIONARY.seo.description.en }),
+  authors: [{ name: SITE_NAME }],
   manifest: "/manifest.webmanifest",
   icons: {
     // SVG desteklemeyen tarayıcılar ve otomatik /favicon.ico istekleri için ICO yedeği
