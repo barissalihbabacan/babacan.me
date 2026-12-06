@@ -140,8 +140,6 @@ export const i18nData = {
       shipped: { en: "Shipped products", tr: "Yayınlanan ürünler" },
       all: { en: "All projects", tr: "Tüm projeler" },
     },
-    highlights: { en: "Key highlights", tr: "Öne çıkan özellikler" },
-    techStack: { en: "Technologies & stack", tr: "Kullanılan teknolojiler" },
   },
   /** Projeler sayfası (/en/projects, /tr/projeler) */
   projectsPage: {

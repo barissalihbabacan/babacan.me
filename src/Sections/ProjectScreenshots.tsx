@@ -4,12 +4,10 @@ import { useRef, useState } from "react";
 import type { ProjectScreenshot } from "@/Data/projectsData";
 import { type Locale } from "@/I18n";
 import Box from "@/Components/Box";
-import Heading from "@/Components/Heading";
 import Icon from "@/Components/Icon";
 import Img from "@/Components/Img";
 import PlainButton from "@/Components/PlainButton";
 import Text from "@/Components/Text";
-import { HeadingVariant } from "@/DesignSystem";
 
 export interface ProjectScreenshotsProps {
   readonly screenshots: readonly ProjectScreenshot[];
@@ -35,18 +33,14 @@ export default function ProjectScreenshots({ screenshots, lang }: ProjectScreens
   const activeScreenshot = activeModalIdx !== null ? screenshots[activeModalIdx] : null;
 
   return (
-    <Box as="section" className="space-y-6 border-t border-dotted border-on-surface/25 pt-10 my-10">
+    // Başlık ve ayırıcı çizgi proje sayfasındaki bölümden gelir
+    <Box className="space-y-6">
       <Box className="flex items-end justify-between gap-4">
-        <Box>
-          <Heading level={2} variant={HeadingVariant.CardTitle}>
-            {isTr ? "Uygulama ekranları ve arayüz" : "Interface & app screenshots"}
-          </Heading>
-          <Text className="font-body-md text-on-surface-variant text-sm mt-1">
-            {isTr
-              ? "App Store ve Google Play üzerinden yayınlanan resmi retina mağaza görselleri."
-              : "Official retina store screenshots from the App Store and Google Play releases."}
-          </Text>
-        </Box>
+        <Text className="font-body-md text-on-surface-variant text-sm">
+          {isTr
+            ? "App Store ve Google Play'de yayınlanan mağaza görselleri."
+            : "Store screenshots from the App Store and Google Play releases."}
+        </Text>
 
         {/* Kaydırma Kontrolleri */}
         {screenshots.length > 2 && (
@@ -54,14 +48,14 @@ export default function ProjectScreenshots({ screenshots, lang }: ProjectScreens
             <PlainButton
               onClick={() => handleScroll("left")}
               aria-label={isTr ? "Önceki ekran görüntüsü" : "Previous screenshot"}
-              className="p-2 border border-on-surface/10 text-on-surface-variant hover:text-primary hover:border-primary/50 transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center size-9 border border-on-surface/10 text-on-surface-variant hover:text-primary hover:border-primary/50 transition-colors cursor-pointer"
             >
               <Icon name="chevron_left" className="w-4 h-4" />
             </PlainButton>
             <PlainButton
               onClick={() => handleScroll("right")}
               aria-label={isTr ? "Sonraki ekran görüntüsü" : "Next screenshot"}
-              className="p-2 border border-on-surface/10 text-on-surface-variant hover:text-primary hover:border-primary/50 transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center size-9 border border-on-surface/10 text-on-surface-variant hover:text-primary hover:border-primary/50 transition-colors cursor-pointer"
             >
               <Icon name="chevron_right" className="w-4 h-4" />
             </PlainButton>
@@ -115,7 +109,6 @@ export default function ProjectScreenshots({ screenshots, lang }: ProjectScreens
         <Box
           role="dialog"
           aria-modal="true"
-          data-lenis-prevent=""
           aria-label={activeScreenshot.alt[lang] ?? activeScreenshot.alt.en}
           className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4 sm:p-8"
           onClick={() => setActiveModalIdx(null)}
